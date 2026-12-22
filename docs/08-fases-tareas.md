@@ -8,37 +8,37 @@
 
 **Meta:** proyecto corriendo con stack, diseño base, SQLite y salud de API.
 
-- [ ] **T0.1 Crear monorepo pnpm**
+- [x] **T0.1 Crear monorepo pnpm**
   - `pnpm-workspace.yaml` con `apps/*` y `packages/*`.
   - `package.json` raíz con scripts `dev`, `build`, `lint`, `format`, `test`, `typecheck`.
   - TypeScript estricto con `tsconfig.base.json`.
   - ESLint 9 + Prettier + Vitest en raíz.
-- [ ] **T0.2 Crear `packages/shared`**
+- [x] **T0.2 Crear `packages/shared`**
   - Estructura `src/index.ts`, build con `tsc`.
   - Dependencia `zod`.
-- [ ] **T0.3 Crear `apps/api`**
+- [x] **T0.3 Crear `apps/api`**
   - Fastify 5, `@fastify/cookie`, `@fastify/cors`, `@fastify/helmet`, `@fastify/rate-limit`, `@fastify/multipart`.
   - Dependencias `exceljs-community`, `nodemailer`, `zod`.
   - Endpoint `GET /api/health`.
   - Configuración de entorno validada con Zod (`src/config/env.ts`).
-- [ ] **T0.4 Crear `apps/web`**
+- [x] **T0.4 Crear `apps/web`**
   - Vite + React 19 + TypeScript.
   - Tailwind CSS v4 con tokens de `docs/06-ui-ux.md` en `src/index.css`.
   - shadcn/ui inicializado con base Radix, iconos Lucide.
   - Fuentes locales `@fontsource/commissioner`, `@fontsource/red-hat-display`, `@fontsource/reddit-mono`.
   - TanStack Query y TanStack Table.
   - Logos placeholder SVG de 5 empresas en `public/logos/`.
-- [ ] **T0.5 SQLite y migraciones**
+- [x] **T0.5 SQLite y migraciones**
   - `apps/api/src/db/conexion.ts` con `node:sqlite`, WAL y foreign keys.
   - Runner de migraciones `apps/api/src/db/migraciones.ts`.
-  - Migración `db/app/001_esquema_inicial.sql`.
+  - Migración `db/app/001_esquema_inicial.sql` (se crea en T1.1; F0 deja runner y tabla de control).
   - Script `scripts/respaldar-sqlite.ts`.
-- [ ] **T0.6 Documentación base del repositorio**
+- [x] **T0.6 Documentación base del repositorio**
   - `README.md` raíz con arranque local.
   - `config/.env.example`.
   - `.gitignore` excluye `.env`, `data/`, `node_modules`, `dist`, archivos temporales.
   - `docs/` completo (estos documentos).
-- [ ] **T0.7 Playwright configurado**
+- [x] **T0.7 Playwright configurado**
   - Proyecto Chromium y viewport móvil.
   - Script `test:e2e`.
 

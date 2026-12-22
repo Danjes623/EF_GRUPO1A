@@ -1,0 +1,30 @@
+{
+  "name": "estructura-financiera-erp-seven",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "dev": "pnpm --filter @estructura/shared build && pnpm --parallel --filter @estructura/api --filter @estructura/web dev",
+    "build": "pnpm --filter @estructura/shared build && pnpm --filter @estructura/api build && pnpm --filter @estructura/web build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "typecheck": "pnpm --filter @estructura/shared build && pnpm -r typecheck",
+    "test:e2e": "playwright test",
+    "respaldar:sqlite": "tsx scripts/respaldar-sqlite.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
