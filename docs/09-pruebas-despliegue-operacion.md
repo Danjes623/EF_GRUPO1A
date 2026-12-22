@@ -37,7 +37,7 @@
 | P-07 | V872026 Regionales fila 11 | Sección `REGIONAL COSTA` aplicada a filas 13-14. |
 | P-08 | V872026 Proceso Especiales fila 11 | Sección `PROCESO IMAGENOLOGIA` aplicada a filas 12-25. |
 | P-09 | V872026 Proceso Especiales fila 211 | Fila de mini-encabezado ignorada. |
-| P-10 | V872026 Proceso Especiales fila 212 | Registro con `codigo_centro_costos` numérico `120114` convertido a texto `"120114"` y `nombre_centro_costos` `"SERVICIO DE VACUNACION"`. |
+| P-10 | V872026 Proceso Especiales fila 212 | Registro con `codigo_sucursal` `"1208"`, `codigo_proyecto` `"120114"`, `proyecto` `"SERVICIO DE VACUNACION"` y `codigo_centro_costos` numérico `1` convertido a texto `"1"`. |
 | P-11 | V872026 Cuentas Médicas fila 276 | Sección `PROCESO IMAGENOLOGIA/CUENTAS MEDICAS`; fila sin registro. |
 | P-12 | V872026 Cuentas Médicas fila 372 | Sección `PROYECTOS PARTICULARES` con datos en filas siguientes. |
 | P-13 | V872026 Regionales fila 145 | `nota_fila` con `Se debe tener presente esta estructura si no identificamos a donde va el gasto`. |

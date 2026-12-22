@@ -33,9 +33,10 @@ Aplicativo web para consultar la estructura financiera del Grupo1A. Carga archiv
 | Correo | `nodemailer`. Modos `log` (desarrollo) y `smtp` (producción). Placeholders iniciales. |
 | Versiones | El explorador muestra todas las versiones vigentes. Última por defecto. |
 | Duplicados | Se permite reemplazar una versión existente. La carga anterior queda en historial como `reemplazada`. |
-| Hojas ocultas | Se ignoran. Solo se importan hojas visibles con nombre `EF - *`. |
+| Hojas ocultas | No se omiten por estar ocultas. Solo se omiten las hojas auxiliares con nombre `Hoja1` (patrón `HojaN`). |
 | Hoja `Hoja1` | Se omite siempre, aunque esté visible en V752025. Se registra como hoja omitida. |
-| Clasificación | Catálogo de hojas por empresa, construido con las hojas del Excel. No es lista fija. |
+| Filas | No se omite ninguna fila. Todas las filas posteriores al encabezado se conservan en `filas_excel`. |
+| Clasificación | El selector muestra solo 4 hojas: `EF - REGIONALES`, `EF - PROCESO ESPECIALES`, `EF - PROYECTOS MARCHA`, `EF - CUENTAS MEDICAS`. |
 | Navegación | Empresa -> tarjetas de hojas -> visor de hoja con versión más reciente -> filtro de versión. |
 | Logos | Placeholders de 5 monogramas hasta recibir logos oficiales. |
 | Exportación | Fuera de alcance en esta versión. |

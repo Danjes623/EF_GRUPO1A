@@ -53,35 +53,35 @@
 
 **Meta:** esquema completo y lector confiable de los 19 archivos reales.
 
-- [ ] **T1.1 Migración de tablas de dominio**
+- [x] **T1.1 Migración de tablas de dominio**
   - `empresas` con seed de 5 empresas (Viva1A activa).
   - `tipos_hoja`.
   - `cargas` con índice único parcial de versión vigente.
   - `hojas_carga`, `estructura_registros`, `notas_hoja`.
   - `cargas_pendientes`, `otp_codigos`, `autorizaciones_carga`, `eventos_auditoria`.
   - Todos los índices de `docs/03-modelo-datos.md`.
-- [ ] **T1.2 Utilidades compartidas**
+- [x] **T1.2 Utilidades compartidas**
   - `normalizarEncabezado`.
   - `extraerVersion` y `versionNum` con pruebas.
   - `normalizarTextoBusqueda` sin tildes.
   - `formatearPorcentaje` y parseo de porcentaje con coma.
   - Esquemas Zod de API y error.
-- [ ] **T1.3 Lector de libros Excel**
+- [x] **T1.3 Lector de libros Excel**
   - Leer `.xlsx` con `exceljs-community`.
   - Detectar estado visible/oculto.
-  - Filtrar hojas `EF - *` visibles. Registrar omitidas con motivo `OCULTA` o `NO_EF`.
+  - Importar todas las hojas salvo `HojaN` (`Hoja1`). El selector muestra solo las 4 hojas canónicas.
   - Detectar encabezado en filas 1 a 20.
   - Mapa de columnas por encabezado normalizado.
   - Clasificar tipo de hoja por nombre.
   - Error `HOJA_INVALIDA` si hoja visible `EF - *` no tiene encabezado o campos mínimos.
-- [ ] **T1.4 Expansión de celdas y clasificación de filas**
+- [x] **T1.4 Expansión de celdas y clasificación de filas**
   - Expandir celdas combinadas antes de clasificar.
   - Detectar fila vacía, encabezado repetido, sección, dato y nota.
   - Mantener `seccion` vigente por hoja.
   - Convertir códigos numéricos a texto entero.
   - Normalizar textos y porcentajes.
   - Calcular `texto_busqueda`.
-- [ ] **T1.5 Tests del parser con archivos reales**
+- [x] **T1.5 Tests del parser con archivos reales**
   - Leer los 19 archivos de `ESTRUCTURA FINANCIERA/`.
   - Comparar conteos por hoja contra `docs/04-ingesta-excel.md` sección 2.
   - Verificar `Hoja1` omitida en V752025 (`NO_EF`) y en V782026 (`OCULTA`).
@@ -90,7 +90,7 @@
   - Verificar secciones `REGIONAL COSTA` y `PROCESO IMAGENOLOGIA`.
   - Verificar fila 211 de V872026 ignorada como encabezado repetido.
   - Casos inválidos: extensión, nombre sin versión, ZIP dañado, hoja sin encabezado, archivo > 10 MB.
-- [ ] **T1.6 CLI de análisis**
+- [x] **T1.6 CLI de análisis**
   - `pnpm analizar:excel --carpeta "ESTRUCTURA FINANCIERA"`.
   - Imprime por archivo: versión, hojas importadas/omitidas, conteos, advertencias.
   - No escribe en SQLite.
@@ -104,25 +104,26 @@
 
 **Meta:** base SQLite cargada con las 19 versiones y catálogo de hojas de Viva1A.
 
-- [ ] **T2.1 Servicio de cargas**
+- [x] **T2.1 Servicio de cargas**
   - `confirmarCarga` transaccional con generación de `id_carga`.
   - Upsert de `tipos_hoja` por empresa y nombre de hoja con orden estable.
-  - Inserción de `cargas`, `hojas_carga`, `estructura_registros`, `notas_hoja`.
+  - Inserción de `cargas`, `hojas_carga`, `estructura_registros`, `notas_hoja` y `filas_excel`.
   - Lógica de reemplazo de versión con `reemplaza_a`, `reemplazada_por`, `reemplazada_en`.
   - Copia de archivo a `data/archivos/<hash>.xlsx`.
   - Eventos de auditoría `CARGA_CONFIRMADA` y `REEMPLAZO_CONFIRMADO`.
   - Rollback completo ante cualquier error.
-- [ ] **T2.2 Script `scripts/importar-historicos.ts`**
+- [x] **T2.2 Script `scripts/importar-historicos.ts`**
   - Lee carpeta fuente, extrae versión, ordena por `versionNum`.
   - Empresa `viva1a`, origen `inicial`, usuario `SISTEMA`.
   - Idempotente: omite versiones vigentes existentes salvo `--reemplazar`.
   - Reporte final por versión.
-- [ ] **T2.3 Script `scripts/verificar-datos.ts`**
+- [x] **T2.3 Script `scripts/verificar-datos.ts`**
   - Verifica que cada versión tenga una sola carga vigente.
   - Verifica que el catálogo de Viva1A tenga 4 hojas: `regionales`, `proceso-especiales`, `proyectos-marcha`, `cuentas-medicas`.
   - Verifica totales por versión y hoja.
+  - Verifica `filas_excel` preservadas.
   - Verifica que no existan registros huérfanos.
-- [ ] **T2.4 Pruebas de integración de carga**
+- [x] **T2.4 Pruebas de integración de carga**
   - Carga de un archivo crea carga, hojas y registros.
   - Reemplazo deja anterior `reemplazada` y nueva `vigente`.
   - Dos cargas simultáneas de la misma versión no dejan dos vigentes.

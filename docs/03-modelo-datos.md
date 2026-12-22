@@ -18,6 +18,8 @@ cargas   1 ─── N estructura_registros
 tipos_hoja 1 ─── N estructura_registros
 cargas   1 ─── N notas_hoja
 cargas   1 ─── N eventos_carga
+cargas   1 ─── N filas_excel
+tipos_hoja 1 ─── N filas_excel
 
 otp_codigos (independiente, se relaciona por cedula)
 autorizaciones_carga (independiente, se relaciona por cedula)
@@ -268,6 +270,22 @@ Regla: solicitar un código nuevo invalida los códigos vigentes anteriores de l
 
 Índice: `(fecha DESC)`, `(id_carga)`.
 
+### 3.11 `filas_excel`
+
+Preserva toda fila posterior al encabezado, sin omitir ninguna.
+
+| Columna | Tipo | Descripción |
+|---|---|---|
+| `id` | INTEGER PK AUTOINCREMENT | Identificador. |
+| `id_carga` | TEXT NOT NULL FK cargas(id_carga) | Carga. |
+| `tipo_hoja_id` | INTEGER NOT NULL FK tipos_hoja(id) | Hoja. |
+| `fila_excel` | INTEGER NOT NULL | Número de fila original. |
+| `tipo` | TEXT NOT NULL | `VACIA`, `SECCION`, `ENCABEZADO_REPETIDO`, `DATO` o `NOTA`. |
+| `seccion` | TEXT NULL | Sección vigente. |
+| `valores_json` | TEXT NOT NULL | Valores crudos por letra de columna, por ejemplo `{"A":"...","B":11010202}`. |
+
+Restricción: `UNIQUE (id_carga, tipo_hoja_id, fila_excel)`. Índice `(id_carga, tipo_hoja_id, fila_excel)`.
+
 ## 4. Vista de consulta
 
 ```sql
@@ -292,21 +310,28 @@ BEGIN IMMEDIATE;
 SELECT id_carga FROM cargas
 WHERE empresa_id = ? AND version = ? AND estado = 'vigente';
 
--- 2. Insertar la nueva carga en estado 'vigente'
--- 3. Insertar hojas_carga, estructura_registros y notas_hoja de la nueva carga
+-- 2. Si existe y no se envió reemplazar: true, responder VERSION_EXISTENTE.
 
--- 4. Marcar la carga anterior como reemplazada
+-- 3. Marcar la carga anterior como reemplazada sin referencia todavía
 UPDATE cargas
 SET estado = 'reemplazada',
-    reemplazada_por = ?,
+    reemplazada_por = NULL,
     reemplazada_en = ?
 WHERE id_carga = ? AND estado = 'vigente';
 
--- 5. Registrar evento REEMPLAZO_CONFIRMADO
+-- 4. Insertar la nueva carga en estado 'vigente' con reemplaza_a = id anterior
+-- 5. Insertar hojas_carga, estructura_registros, notas_hoja y filas_excel
+
+-- 6. Completar la referencia de reemplazo en la carga anterior
+UPDATE cargas
+SET reemplazada_por = ?
+WHERE id_carga = ?;
+
+-- 7. Registrar eventos CARGA_CONFIRMADA y REEMPLAZO_CONFIRMADO
 COMMIT;
 ```
 
-El índice único parcial se valida al final de la transacción. Si ocurre un error, `ROLLBACK` completo. Los registros de la carga anterior no se borran. El historial muestra la carga anterior con estado `reemplazada` y la referencia `reemplazada_por`.
+El índice único parcial se valida en cada sentencia, no al final. Por eso la carga anterior se marca `reemplazada` antes de insertar la nueva `vigente`. Si ocurre un error, `ROLLBACK` completo. Los registros de la carga anterior no se borran. El historial muestra la carga anterior con estado `reemplazada` y la referencia `reemplazada_por`.
 
 ## 6. Reglas de catálogo al confirmar una carga
 

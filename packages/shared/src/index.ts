@@ -1,13 +1,28 @@
-import { z } from "zod";
-
-export const VERSION_API = "0.1.0";
-
-export const esquemaErrorApi = z.object({
-  error: z.object({
-    codigo: z.string(),
-    mensaje: z.string(),
-    detalles: z.record(z.string(), z.unknown()).default({})
-  })
-});
-
-export type ErrorApi = z.infer<typeof esquemaErrorApi>;
+export { VERSION_API } from "./version-api.js";
+export {
+  normalizarEncabezado,
+  normalizarTexto,
+  normalizarTextoBusqueda,
+  quitarTildes,
+  colapsarEspacios
+} from "./texto.js";
+export { extraerVersion, versionNumero, type VersionExtraida } from "./version.js";
+export {
+  parsearPorcentaje,
+  formatearPorcentaje,
+  type ResultadoPorcentaje
+} from "./porcentaje.js";
+export {
+  esquemaErrorApi,
+  esquemaPaginacion,
+  esquemaAdvertencia,
+  esquemaHojaPrevisualizacion,
+  esquemaPrevisualizacion
+} from "./esquemas.js";
+export type {
+  ErrorApi,
+  Paginacion,
+  Advertencia,
+  HojaPrevisualizacion,
+  Previsualizacion
+} from "./esquemas.js";

@@ -135,7 +135,7 @@ Conteo obtenido al analizar los archivos con expansión de celdas combinadas y d
 | S | `OBSERVACIONES` | `observaciones` |
 
 - Filas de sección combinadas en J:S, por ejemplo `PROCESO IMAGENOLOGIA/CUENTAS MEDICAS`, `PROCESO ESPECIAL/NORTE NEPS Y MUTUAL/CUENTAS `, `PROYECTOS PARTICULARES`.
-- Fila 372 en V872026 tiene combinación J372:O372 y continúa con datos en P a S.
+- Fila 372 en V872026 tiene combinación J372:O372 con texto de sección y no genera registro.
 - En versiones nuevas el bloque final de datos puede no traer regional, zonal ni asegurador.
 
 ### 3.5 `Hoja1` (omitida)
@@ -162,11 +162,12 @@ Conteo obtenido al analizar los archivos con expansión de celdas combinadas y d
 
 Para cada hoja del libro:
 
-1. Si `state` es `hidden` o `veryHidden`: omitir con motivo `OCULTA`.
-2. Si el nombre no empieza con `EF - ` (comparación sin distinguir mayúsculas y con espacios recortados): omitir con motivo `NO_EF`.
-3. Buscar encabezado en las primeras 20 filas. Si no se encuentra `CODIGOS DE SUCURSALES` normalizado: omitir con motivo `SIN_ENCABEZADO`.
-4. Si una hoja visible `EF - *` no tiene encabezado válido, la carga se rechaza con `HOJA_INVALIDA` para no perder datos.
+1. Si el nombre cumple el patrón `HojaN` (por ejemplo `Hoja1`, sin distinguir mayúsculas): omitir. Motivo `OCULTA` si `state` es `hidden` o `veryHidden`; `NO_EF` si está visible.
+2. Cualquier otra hoja se importa, esté visible u oculta.
+3. Buscar encabezado en las primeras 20 filas buscando `CODIGOS DE SUCURSALES` normalizado.
+4. Si una hoja importable no tiene encabezado válido ni campos mínimos, la carga se rechaza con `HOJA_INVALIDA` para no perder datos.
 5. Si el libro no tiene ninguna hoja importable, rechazar con `SIN_HOJAS_VALIDAS`.
+6. El selector muestra solo 4 hojas: `EF - REGIONALES`, `EF - PROCESO ESPECIALES`, `EF - PROYECTOS MARCHA`, `EF - CUENTAS MEDICAS`.
 
 ### 4.3 Detección de encabezado y mapa de columnas
 
@@ -296,7 +297,7 @@ Comportamiento:
 
 1. Leer todos los `.xlsx` de la carpeta fuente.
 2. Extraer versión de cada uno. Ordenar por `version_num` ascendente.
-3. Para cada archivo ejecutar el mismo parser y la misma transacción de confirmación, sin OTP.
+3. Para cada archivo ejecutar el mismo parser y la misma transacción de confirmación, sin OTP. Todas las filas se preservan en `filas_excel`; el catálogo activo muestra solo las 4 hojas canónicas.
 4. Empresa: `viva1a`. Origen: `inicial`. Usuario: `SISTEMA`, `Sistema (carga inicial)`, `sistema@grupo1a.local`.
 5. Si la versión ya está vigente y no se pasó `--reemplazar`, omitir con mensaje `OMITIDA: V632025 ya existe`.
 6. Guardar copia del archivo en `data/archivos/`.

@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.30.1",
+  "dependencies": {
+    "@estructura/shared": "workspace:*"
+  },
   "scripts": {
     "dev": "pnpm --filter @estructura/shared build && pnpm --parallel --filter @estructura/api --filter @estructura/web dev",
     "build": "pnpm --filter @estructura/shared build && pnpm --filter @estructura/api build && pnpm --filter @estructura/web build",
@@ -12,7 +15,10 @@
     "test": "vitest run",
     "typecheck": "pnpm --filter @estructura/shared build && pnpm -r typecheck",
     "test:e2e": "playwright test",
-    "respaldar:sqlite": "tsx scripts/respaldar-sqlite.ts"
+    "respaldar:sqlite": "tsx scripts/respaldar-sqlite.ts",
+    "analizar:excel": "pnpm --filter @estructura/shared build && tsx scripts/analizar-excel.ts",
+    "importar:historicos": "pnpm --filter @estructura/shared build && tsx scripts/importar-historicos.ts",
+    "verificar:datos": "pnpm --filter @estructura/shared build && tsx scripts/verificar-datos.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
