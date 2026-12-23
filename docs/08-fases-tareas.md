@@ -173,25 +173,26 @@
 
 ## Fase 4 - Interfaz de consulta
 
-**Meta:** inicio con logos, selector de empresa, catálogo de hojas, visor e historial.
+**Meta:** inicio con logo de aplicación pendiente y selector de empresa, catálogo de hojas, visor e historial.
 
-- [ ] **T4.1 Shell visual y librería de componentes**
+- [x] **T4.1 Shell visual y librería de componentes**
   - Tokens CSS de `docs/06-ui-ux.md`.
   - Componentes shadcn/ui necesarios: `button`, `card`, `badge`, `input`, `field`, `select`, `popover`, `command`, `table`, `sheet`, `drawer`, `dialog`, `alert-dialog`, `empty`, `alert`, `skeleton`, `pagination`, `breadcrumb`, `sonner`, `input-otp`.
   - Componente de logo placeholder y banda de logos.
-- [ ] **T4.2 Vista de inicio**
-  - Título exacto `Estructura Financiera Grupo1A`.
-  - Banda de 5 logos con `alt`.
-  - Tarjeta Viva1A activa con resumen real.
-  - Cuatro tarjetas `Próximamente` deshabilitadas.
+- [x] **T4.2 Vista de inicio**
+  - Título exacto `Estructura Financiera Grupo1A` y logo placeholder de aplicación pendiente de logo oficial.
+  - Botones flotantes con icono para las empresas.
+  - Viva1A desplegable con resumen real y enlace `Explorar estructura`.
+  - Cuatro botones de empresas próximas deshabilitados con etiqueta `Próximamente`.
   - Entrada orquestada respetando movimiento reducido.
   - Responsive y foco visible.
-- [ ] **T4.3 Vista de empresa Viva1A**
+- [x] **T4.3 Vista de empresa Viva1A (`/empresa/:slugEmpresa`)**
   - Encabezado con migas, resumen de versión vigente y botón `Cargar Excel`.
-  - Tarjetas de hojas desde `GET /api/empresas/viva1a/hojas`.
+  - Selector de hojas desde `GET /api/empresas/viva1a/hojas`.
   - Estado de hoja sin datos en versión vigente.
-  - Historial reciente con enlace a historial completo.
-- [ ] **T4.4 Visor de hoja**
+  - Historial reciente con botón `Ver todo` que abre panel de historial en la misma vista.
+- [x] **T4.4 Visor de hoja integrado (`/empresa/:slugEmpresa?hoja=...`)**
+  - Selector de hojas siempre visible en la vista de empresa; cambiar hoja actualiza el query `hoja`.
   - Selector de versión con última por defecto.
   - Búsqueda con debounce y filtros según hoja y facetas.
   - Chips de filtros activos, limpiar filtros, sincronización con URL.
@@ -199,12 +200,13 @@
   - Panel de detalle de fila con `Sheet` en escritorio y `Drawer` en móvil.
   - Estados: carga, vacío, error, versión sin hoja, filtros sin resultados.
   - En móvil: filtros en `Drawer`, tabla con scroll horizontal y primera columna fija.
-- [ ] **T4.5 Vista de historial**
+- [x] **T4.5 Historial en panel (sin ruta propia)**
+  - `Sheet` en escritorio y `Drawer` en móvil dentro de `/empresa/:slugEmpresa`.
   - Tabla con ID carga, versión, fecha Bogotá, empresa, usuario, estado y registros.
   - Filtro por estado.
   - Relación de reemplazo visible.
   - Vista móvil en tarjetas.
-- [ ] **T4.6 Revisión visual y accesibilidad**
+- [x] **T4.6 Revisión visual y accesibilidad**
   - Capturas Playwright en 360, 768 y 1440 px.
   - Revisión con `web-design-guidelines` y `ui-ux-pro-max` (`references/pro-rules.md`).
   - Contraste AA, teclado, foco, `aria-live` de resultados, reduced motion.
@@ -218,10 +220,11 @@
 
 **Aceptación F4**
 - Flujo de consulta completo en escritorio y móvil.
+- Solo 2 rutas principales: `/` y `/empresa/:slugEmpresa`; hoja seleccionada en query `hoja`.
 - Catálogo de hojas viene de la API.
 - Cada hoja abre en la versión más reciente.
 - Cambiar versión conserva la hoja.
-- Historial visible.
+- Historial visible en panel dentro de la vista de empresa.
 - Checklist visual de `docs/06-ui-ux.md` sección 10 completo.
 
 ## Fase 5 - OTP y carga web

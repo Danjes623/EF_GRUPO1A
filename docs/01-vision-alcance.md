@@ -36,7 +36,7 @@ Construir un aplicativo web que cargue los Excel de estructura financiera a SQLi
 
 ### Dentro
 
-- Vista de inicio con 5 logos de empresa y título `Estructura Financiera Grupo1A`.
+- Vista de inicio con título `Estructura Financiera Grupo1A`, logo de aplicación pendiente y botones flotantes de empresas.
 - Selector de empresas. Viva1A activa. Cuatro empresas deshabilitadas con "Próximamente".
 - Catálogo de hojas de Viva1A construido con las hojas visibles del Excel:
   - `Regionales`
@@ -84,7 +84,7 @@ La lista de personas autorizadas vive en el código de la API (`apps/api/src/aut
 ## 7. Flujo principal de consulta
 
 1. La persona abre la aplicación.
-2. Ve el título `Estructura Financiera Grupo1A` y los 5 logos.
+2. Ve el título `Estructura Financiera Grupo1A` y los botones flotantes de empresas.
 3. Selecciona `Viva1A`.
 4. Ve las tarjetas de hojas de Viva1A con el conteo de registros de la versión más reciente.
 5. Selecciona una hoja, por ejemplo `Proceso Especiales`.

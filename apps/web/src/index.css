@@ -16,6 +16,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
@@ -65,6 +66,7 @@
   --muted-foreground: #4e6670;
   --accent: #c97a12;
   --accent-foreground: #1b1203;
+  --accent-text: #8a5306;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
   --success: #1c7c54;
@@ -73,6 +75,31 @@
   --input: #b9cbca;
   --ring: #0b5563;
   --radius: 8px;
+
+  /* Curvas y duraciones (Emil Kowalski / docs/06-ui-ux.md) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes entrada-identidad {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes entrada-opacidad {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @layer base {
@@ -92,6 +119,59 @@
   h2,
   h3 {
     @apply font-display;
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+@layer utilities {
+  .tabular-ledger {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .animar-identidad {
+    animation: entrada-identidad 320ms var(--ease-out) both;
+  }
+
+  .animar-identidad-2 {
+    animation: entrada-identidad 320ms var(--ease-out) 40ms both;
+  }
+
+  .animar-identidad-3 {
+    animation: entrada-identidad 320ms var(--ease-out) 80ms both;
+  }
+
+  .capa-modal {
+    overscroll-behavior: contain;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -4rem;
+    left: 1rem;
+    z-index: 60;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 0.625rem 1rem;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 120ms var(--ease-out);
+  }
+
+  .skip-link:focus-visible {
+    top: 0.75rem;
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
@@ -101,7 +181,16 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .animar-identidad,
+  .animar-identidad-2,
+  .animar-identidad-3 {
+    animation-name: entrada-opacidad !important;
+    animation-duration: 180ms !important;
+    animation-delay: 0ms !important;
   }
 }

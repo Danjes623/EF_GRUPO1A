@@ -1,11 +1,13 @@
 # 06 - UI/UX
 
+> Referencia visual y especímenes de componentes: [diseno/fase4-deck.html](diseno/fase4-deck.html).
+
 ## 1. Dirección visual
 
 Concepto: **libro contable clínico**. La estructura financiera de un grupo de salud se presenta como un libro de cuentas ordenado: cifras monoespaciadas, líneas finas, secciones claras y jerarquía tipográfica fuerte. No es una plantilla SaaS de tarjetas iguales con degradados.
 
-- **Inicio**: los 5 logos son el elemento memorable. Ocupan una banda de identidad horizontal sobre fondo claro con una línea de base petróleo. Debajo, el título `Estructura Financiera Grupo1A` y el selector de empresas.
-- **Viva1A**: tarjeta principal más ancha que las demás, con datos vivos de la versión vigente. Las cuatro empresas próximas se muestran como fichas sobrias con etiqueta `Próximamente`.
+- **Inicio**: título `Estructura Financiera Grupo1A` con logo placeholder de la aplicación (`G1`) pendiente del logo oficial. Debajo, botones flotantes con icono para las empresas. Al seleccionar Viva1A se despliega su resumen y el enlace `Explorar estructura`.
+- **Viva1A**: las cuatro empresas próximas se muestran como botones flotantes deshabilitados con etiqueta `Próximamente`.
 - **Empresa**: las hojas se presentan como fichas de índice de un libro: etiqueta, conteo, versión más reciente y una línea de porcentaje de participación. No son pestañas genéricas.
 - **Hoja**: el visor es una tabla contable con encabezado fijo, códigos en monoespaciada y porcentaje representado con una barra fina ámbar más el valor exacto.
 - El resto de la interfaz es silencioso: sin sombras fuertes, sin gradientes decorativos, sin emojis.
@@ -69,7 +71,7 @@ Reglas: sin mayúsculas decorativas en etiquetas. Sin numeración decorativa de 
 
 ### 2.4 Movimiento
 
-- Una sola entrada orquestada en inicio: banda de logos y título aparecen con desplazamiento vertical leve de 8 px y opacidad, 320 ms.
+- Una sola entrada orquestada en inicio: logo de aplicación, título y botones de empresas aparecen con desplazamiento vertical leve de 8 px y opacidad, 320 ms.
 - Transiciones de hover y foco: 120 ms.
 - Cambio de hoja o versión: indicador de carga en tabla, sin animaciones de página.
 - Diálogo de carga: transición de 160 ms.
@@ -79,18 +81,17 @@ Reglas: sin mayúsculas decorativas en etiquetas. Sin numeración decorativa de 
 
 ```
 Inicio (/)
- ├─ Banda de 5 logos
- ├─ Título "Estructura Financiera Grupo1A"
- └─ Empresas
+ ├─ Logo de aplicación (placeholder G1) y título "Estructura Financiera Grupo1A"
+ └─ Empresas como botones flotantes
      └─ Viva1A (/empresa/viva1a)
          ├─ Resumen de versión vigente
-         ├─ Tarjetas de hojas (catálogo)
-         │   └─ Hoja (/empresa/viva1a/hoja/regionales?version=V872026)
-         │       ├─ Selector de versión
-         │       ├─ Filtros y búsqueda
-         │       ├─ Tabla paginada
-         │       └─ Panel de detalle de fila
-         ├─ Historial (/empresa/viva1a/historial o panel)
+         ├─ Tarjetas de hojas (selector de catálogo)
+         └─ Hoja seleccionada (?hoja=regionales&version=V872026)
+             ├─ Selector de versión
+             ├─ Filtros y búsqueda
+             ├─ Tabla paginada
+             └─ Panel de detalle de fila
+         ├─ Historial (panel o drawer en la misma vista)
          └─ Cargar Excel (diálogo modal)
 ```
 
@@ -98,13 +99,13 @@ Rutas web:
 
 | Ruta | Vista |
 |---|---|
-| `/` | Inicio con logos y empresas. |
-| `/empresa/:slugEmpresa` | Empresa con tarjetas de hojas, historial y botón de carga. |
-| `/empresa/:slugEmpresa/hoja/:slugHoja` | Visor de hoja. Query `version` opcional. |
-| `/empresa/:slugEmpresa/historial` | Historial completo. |
+| `/` | Inicio con título, logo de aplicación y botones flotantes de empresas. |
+| `/empresa/:slugEmpresa` | Empresa con selector de hojas, visor de hoja seleccionada, historial en panel y botón de carga. |
 
-- La URL conserva hoja, versión y filtros seleccionados (`version`, `q`, `sucursal`, `proyecto`, `area`, `centro`, `regional`, `zonal`, `asegurador`, `page`).
+- La hoja seleccionada se guarda en el query `hoja` de `/empresa/:slugEmpresa`. Sin `hoja`, la vista muestra solo el resumen y el selector de hojas.
+- La URL conserva hoja, versión y filtros seleccionados (`hoja`, `version`, `q`, `sucursal`, `proyecto`, `area`, `centro`, `regional`, `zonal`, `asegurador`, `seccion`, `page`).
 - Recargar la página restaura el mismo estado.
+- El historial no tiene ruta propia. Se abre en panel lateral en escritorio o `Drawer` en móvil.
 
 ## 4. Wireframes
 
@@ -112,21 +113,18 @@ Rutas web:
 
 ```
 +----------------------------------------------------------------------+
-|  [Logo 1]  [Logo 2]  [Logo 3]  [Logo 4]  [Logo 5]                    |
-+======================================================================+
+|  [G1]  Estructura Financiera Grupo1A                                 |
+|        Consulta las hojas de estructura financiera por empresa...   |
++----------------------------------------------------------------------+
+|  Empresas                                                            |
+|  [ (icon) Viva1A ]  [ (icon) Empresa 2 ]  [ (icon) Empresa 3 ] ...   |
 |                                                                      |
-|  Estructura Financiera Grupo1A                                       |
-|  Consulta las hojas de estructura financiera por empresa y versión.  |
-|                                                                      |
-|  +---------------------------------------+  +---------------------+  |
-|  | Viva1A                                |  | Empresa 2           |  |
-|  | Versión vigente V872026               |  | Próximamente        |  |
-|  | 19 versiones · 4 hojas · última carga |  +---------------------+  |
-|  | [Explorar estructura]                 |  | Empresa 3           |  |
-|  +---------------------------------------+  | Próximamente        |  |
-|                                             +---------------------+  |
-|                                             | Empresa 4 ...       |  |
-|                                             +---------------------+  |
+|  Al seleccionar Viva1A:                                              |
+|  +----------------------------------------------------------------+  |
+|  | Viva1A · Vigente                                               |  |
+|  | Versión vigente V872026 · 19 versiones · 4 hojas · 669 reg.    |  |
+|  | [Explorar estructura]                                          |  |
+|  +----------------------------------------------------------------+  |
 +----------------------------------------------------------------------+
 ```
 
@@ -154,9 +152,9 @@ Rutas web:
 +----------------------------------------------------------------------+
 ```
 
-La numeración `01..04` es índice real del catálogo de hojas, no decoración.
+La numeración `01..04` es índice real del catálogo de hojas, no decoración. Al seleccionar una tarjeta se actualiza el query `hoja` y se muestra el visor 4.3 dentro de la misma vista.
 
-### 4.3 Visor de hoja
+### 4.3 Visor de hoja (dentro de `/empresa/:slugEmpresa?hoja=...`)
 
 ```
 +----------------------------------------------------------------------+
@@ -186,7 +184,7 @@ Columnas visibles por hoja:
 
 La columna `Sección` se muestra como agrupador visual al cambiar de sección o en el panel de detalle, para no repetir texto en cada fila. Si la persona filtra por sección, se muestra como columna.
 
-### 4.4 Historial
+### 4.4 Historial (panel dentro de la vista de empresa, sin ruta propia)
 
 ```
 +----------------------------------------------------------------------+
@@ -214,26 +212,27 @@ Paso 1 Autorización        Paso 2 Código             Paso 3 Archivo           
 
 ### 5.1 Inicio
 
-- Banda de 5 logos: imagen + nombre alternativo. Logos placeholder en `apps/web/public/logos/` como SVG monocromos con monograma.
-- Título exacto `Estructura Financiera Grupo1A`.
-- Tarjeta Viva1A: activa, clicable, muestra versión vigente, total de versiones, hojas y última carga. Botón `Explorar estructura`.
-- Tarjetas de otras empresas: deshabilitadas, etiqueta `Próximamente`, sin acción.
+- Título exacto `Estructura Financiera Grupo1A` con logo placeholder de la aplicación (`G1`) pendiente de logo oficial. No se muestran los 5 logos de empresas en inicio.
+- Empresas como botones flotantes con icono: Viva1A activa y desplegable; las otras cuatro deshabilitadas con etiqueta `Próximamente`.
+- Al seleccionar Viva1A se despliega su ficha con versión vigente, total de versiones, hojas, última carga y botón `Explorar estructura`.
 - Estado sin datos: Viva1A muestra `Aún no hay cargas` y botón `Cargar Excel`.
-- La banda de logos es decorativa en el título de accesibilidad; cada logo tiene `alt` con nombre de empresa.
+- Los botones de empresa usan `aria-expanded` y `aria-controls`; las empresas próximas están deshabilitadas y sin acción.
 
 ### 5.2 Empresa
 
 - Encabezado con migas de pan, nombre y botón `Cargar Excel` (icono de candado).
 - Resumen de versión vigente: versión, fecha de última carga, total de registros y número de hojas.
-- Tarjetas de hojas del catálogo con etiqueta, cantidad de registros de la versión más reciente y última versión donde existe.
+- Selector de hojas: tarjetas del catálogo con etiqueta, cantidad de registros de la versión más reciente y última versión donde existe. Seleccionar una actualiza el query `hoja` y muestra o actualiza el visor en la misma vista.
 - Hoja sin datos en la versión vigente: tarjeta con estado `Sin datos en Vxxxx` y enlace para abrir en la última versión que la contiene.
-- Historial reciente: últimas 5 cargas con enlace `Ver todo`.
+- Historial reciente: últimas 5 cargas con botón `Ver todo` que abre el panel de historial en la misma vista.
 - Botón `Cargar Excel` visible siempre. Si la empresa está inactiva, todo el flujo de carga queda deshabilitado.
 
 ### 5.3 Visor de hoja
 
+- Se muestra dentro de `/empresa/:slugEmpresa` cuando existe el query `hoja`.
 - Título de hoja como encabezado principal.
 - Selector de versión: muestra versiones vigentes que contienen la hoja, con la más reciente preseleccionada. Etiqueta `Versión`.
+- Al cambiar de hoja: se actualiza el query `hoja` y se conserva la versión si esta contiene la nueva hoja.
 - Al cambiar versión: se conservan hoja y filtros compatibles; los filtros sin valores en la nueva versión se limpian con aviso.
 - Búsqueda con debounce de 250 ms.
 - Filtros por campo según hoja y valores disponibles (`facetas`). Los filtros de sucursal, proyecto, área y centro son listas con búsqueda interna y código + nombre.
@@ -250,6 +249,7 @@ Paso 1 Autorización        Paso 2 Código             Paso 3 Archivo           
 
 ### 5.4 Historial
 
+- Se muestra en panel lateral (`Sheet`) en escritorio o `Drawer` en móvil, dentro de `/empresa/:slugEmpresa`. No tiene ruta propia.
 - Tabla con columnas: ID carga, versión, fecha (Bogotá), empresa, usuario, estado, registros.
 - Filtro por estado: `Todas`, `Vigentes`, `Reemplazadas`.
 - Estado de carga como `Badge`: `Vigente` en primario, `Reemplazada` en secundario.
@@ -336,7 +336,7 @@ Reglas:
 
 - Contraste AA en todos los textos y controles.
 - Foco visible con anillo `--ring` de 2 px y desplazamiento de 2 px.
-- Navegación completa por teclado: logos no interactivos no reciben foco; tarjetas de empresa activas son botones o enlaces; filas de tabla son enfocables con Enter para abrir detalle.
+- Navegación completa por teclado: el logo placeholder no recibe foco; los botones de empresa activos son botones o enlaces; filas de tabla son enfocables con Enter para abrir detalle.
 - Tabla semántica con `<thead>`, `<tbody>`, `<th scope="col">` y `aria-sort` cuando aplique.
 - Selector de versión y filtros con etiquetas asociadas.
 - El diálogo atrapa el foco, cierra con Escape salvo durante una operación en curso y devuelve el foco al botón que lo abrió.
@@ -349,7 +349,7 @@ Reglas:
 
 | Rango | Comportamiento |
 |---|---|
-| `< 640px` | Una columna. Banda de logos con scroll horizontal o dos filas. Tarjetas de hojas apiladas. Filtros en Drawer. Tabla con scroll horizontal y primera columna fija. |
+| `< 640px` | Una columna. Botones de empresa apilados. Tarjetas de hojas apiladas. Filtros en Drawer. Tabla con scroll horizontal y primera columna fija. |
 | `640px - 1023px` | Dos columnas para hojas y empresas. Filtros en dos filas. |
 | `>= 1024px` | Layout de escritorio. Cuatro tarjetas de hojas en grilla de 2 x 2 o 4 columnas según ancho. Panel de detalle lateral. |
 
@@ -357,16 +357,16 @@ Sin scroll horizontal de página en ningún ancho. Los contenedores de tabla man
 
 ## 10. Checklist visual previo a entrega
 
-- [ ] Título exacto `Estructura Financiera Grupo1A` visible en inicio.
-- [ ] 5 logos visibles con `alt`.
-- [ ] Viva1A activa y 4 empresas con `Próximamente`.
-- [ ] Catálogo de hojas viene de la API, no de una lista fija en el frontend.
-- [ ] Cada hoja abre en la versión más reciente.
-- [ ] Selector de versión cambia los datos sin perder la hoja.
-- [ ] Filtros combinados, chips, limpiar y URL sincronizada.
-- [ ] Historial muestra ID carga, versión, fecha, empresa, usuario y estado.
+- [x] Título exacto `Estructura Financiera Grupo1A` visible en inicio.
+- [x] Logo placeholder de aplicación visible; sin logos de empresa en inicio.
+- [x] Viva1A activa y 4 empresas con `Próximamente`.
+- [x] Catálogo de hojas viene de la API, no de una lista fija en el frontend.
+- [x] Cada hoja abre en la versión más reciente.
+- [x] Selector de versión cambia los datos sin perder la hoja.
+- [x] Filtros combinados, chips, limpiar y URL sincronizada.
+- [x] Historial muestra ID carga, versión, fecha, empresa, usuario y estado.
 - [ ] Modal de carga funciona en 4 pasos con SMTP en modo `log`.
-- [ ] Estados de carga, vacío y error en cada vista.
-- [ ] Sin colores crudos, sin `space-y-*`, sin sombras decorativas.
-- [ ] Teclado, contraste, foco visible y `prefers-reduced-motion`.
-- [ ] Sin errores de consola ni scroll horizontal de página en 360 px, 768 px y 1440 px.
+- [x] Estados de carga, vacío y error en cada vista.
+- [x] Sin colores crudos, sin `space-y-*`, sin sombras decorativas.
+- [x] Teclado, contraste, foco visible y `prefers-reduced-motion`.
+- [x] Sin errores de consola ni scroll horizontal de página en 360 px, 768 px y 1440 px.

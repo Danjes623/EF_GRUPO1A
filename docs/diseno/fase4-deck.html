@@ -1,0 +1,2524 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F3F6F5" />
+    <title>Propuesta visual Fase 4 — Estructura Financiera Grupo1A</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Red+Hat+Display:wght@600;700&family=Reddit+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+      defer
+    ></script>
+    <style>
+      :root {
+        /* Tokens de docs/06-ui-ux.md */
+        --background: #f3f6f5;
+        --foreground: #0d2430;
+        --card: #ffffff;
+        --card-foreground: #0d2430;
+        --primary: #0b5563;
+        --primary-foreground: #f7fbfb;
+        --primary-hover: #08424e;
+        --accent: #c97a12;
+        --accent-text: #8a5306;
+        --accent-foreground: #1b1203;
+        --secondary: #e3eceb;
+        --secondary-foreground: #17323d;
+        --muted: #e9f0ef;
+        --muted-foreground: #4e6670;
+        --border: #cfdddc;
+        --input: #b9cbca;
+        --ring: #0b5563;
+        --destructive: #b42318;
+        --success: #1c7c54;
+        --warning: #9a6700;
+
+        /* Tipografía */
+        --font-display: "Red Hat Display", "Segoe UI", system-ui, sans-serif;
+        --font-sans: "Commissioner", "Segoe UI", system-ui, sans-serif;
+        --font-mono: "Reddit Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+        /* Radios */
+        --radius-sm: 4px;
+        --radius-md: 8px;
+        --radius-lg: 14px;
+
+        /* Movimiento (Emil Kowalski) */
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background: #e4ebea;
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: -48px;
+        left: 16px;
+        z-index: 2000;
+        padding: 8px 14px;
+        border-radius: var(--radius-md);
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: transform 120ms var(--ease-out);
+      }
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      .progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--border);
+        z-index: 1200;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 100%;
+        background: var(--primary);
+        transform-origin: left center;
+        transform: scaleX(0.1);
+        transition: transform 240ms var(--ease-out);
+      }
+
+      /* Marco 16:9 responsivo */
+      .deck-viewport {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 18px 72px;
+      }
+
+      .slide-deck {
+        position: relative;
+        width: min(100%, calc((100vh - 90px) * 16 / 9));
+        aspect-ratio: 16 / 9;
+        background: var(--background);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(13, 36, 48, 0.06);
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        padding: clamp(22px, 3.2vw, 44px) clamp(24px, 3.8vw, 52px);
+        background: var(--background);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        overflow-y: auto;
+        transition:
+          opacity 220ms var(--ease-out),
+          visibility 220ms var(--ease-out);
+      }
+
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .slide-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid var(--primary);
+        margin-bottom: clamp(16px, 2.2vw, 26px);
+        flex-shrink: 0;
+      }
+
+      .slide-header-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .slide-section-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--primary);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        color: var(--foreground);
+        text-wrap: balance;
+      }
+
+      .slide-header h2 {
+        font-size: clamp(20px, 2.15vw, 30px);
+        line-height: 1.15;
+        font-weight: 700;
+      }
+
+      .slide-folio {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--muted-foreground);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .slide-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .muted {
+        color: var(--muted-foreground);
+      }
+
+      .small {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      /* ===== Entrada orquestada ===== */
+      @keyframes enterLedger {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .slide.active .stagger-1 {
+        animation: enterLedger 320ms var(--ease-out) both;
+      }
+      .slide.active .stagger-2 {
+        animation: enterLedger 320ms var(--ease-out) 40ms both;
+      }
+      .slide.active .stagger-3 {
+        animation: enterLedger 320ms var(--ease-out) 80ms both;
+      }
+
+      .motion-reduced .slide.active .stagger-1,
+      .motion-reduced .slide.active .stagger-2,
+      .motion-reduced .slide.active .stagger-3 {
+        animation-name: fadeOnly;
+      }
+
+      @keyframes fadeOnly {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ===== Slide 1: Portada ===== */
+      .cover-logo-band {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+        align-items: center;
+        padding: 12px 0 18px;
+        border-bottom: 2px solid var(--primary);
+      }
+      .cover-logo-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cover-logo-item svg {
+        width: 100%;
+        max-width: 170px;
+        height: auto;
+        display: block;
+      }
+      .cover-hero {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        max-width: 820px;
+      }
+      .cover-kicker {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--accent-text);
+      }
+      .cover-hero h1 {
+        font-size: clamp(32px, 4.1vw, 56px);
+        line-height: 1.06;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .cover-lead {
+        font-size: clamp(15px, 1.35vw, 19px);
+        line-height: 1.5;
+        color: var(--muted-foreground);
+        max-width: 62ch;
+      }
+      .cover-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+      }
+      .meta-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .meta-label {
+        font-size: 12px;
+        color: var(--muted-foreground);
+      }
+      .meta-value {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--foreground);
+      }
+
+      /* ===== Slide 2: Principios ===== */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        flex: 1;
+        min-height: 0;
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .panel-title {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--foreground);
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .principle-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        list-style: none;
+      }
+      .principle-row {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .principle-row strong {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--foreground);
+      }
+      .principle-row span {
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--muted-foreground);
+      }
+      .avoid-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        list-style: none;
+      }
+      .avoid-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--foreground);
+        padding: 8px 10px;
+        background: var(--background);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+      }
+      .avoid-mark {
+        color: var(--destructive);
+        font-family: var(--font-mono);
+        font-weight: 500;
+        flex-shrink: 0;
+      }
+      .decision-note {
+        margin-top: auto;
+        padding: 10px 12px;
+        border-left: 3px solid var(--accent);
+        background: var(--background);
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--foreground);
+      }
+
+      /* ===== Slide 3: Paleta ===== */
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .swatch-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .swatch-color {
+        height: 62px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .swatch-hex {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .swatch-body {
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .swatch-name {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .swatch-token {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--muted-foreground);
+      }
+      .swatch-role {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--muted-foreground);
+      }
+      .contrast-strip {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .contrast-chip {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 8px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .contrast-pair {
+        font-size: 11.5px;
+        color: var(--muted-foreground);
+      }
+      .contrast-val {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--foreground);
+      }
+      .contrast-badge {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--success);
+      }
+      .contrast-badge.graph {
+        color: var(--accent-text);
+      }
+
+      /* ===== Slide 4: Tipografía y radios ===== */
+      .type-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .type-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 14px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .type-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--muted-foreground);
+      }
+      .sample-display {
+        font-family: var(--font-display);
+        font-size: 28px;
+        line-height: 1.15;
+        font-weight: 700;
+      }
+      .sample-sans {
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.5;
+        max-width: 58ch;
+      }
+      .sample-mono {
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        color: var(--foreground);
+      }
+      .radius-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .radius-box {
+        background: var(--background);
+        border: 1px solid var(--primary);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .scale-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      .scale-table th,
+      .scale-table td {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .scale-table th {
+        color: var(--muted-foreground);
+        font-weight: 500;
+      }
+      .scale-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+      .scale-bar {
+        height: 8px;
+        background: var(--primary);
+        border-radius: 2px;
+      }
+
+      /* ===== Slide 5: Chart.js ===== */
+      .chart-layout {
+        display: grid;
+        grid-template-columns: 1.65fr 0.65fr;
+        gap: 20px;
+        flex: 1;
+        min-height: 0;
+      }
+      .chart-panel {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 0;
+      }
+      .chart-wrap {
+        position: relative;
+        flex: 1;
+        min-height: 220px;
+        width: 100%;
+      }
+      .chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 12.5px;
+        color: var(--muted-foreground);
+      }
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        display: inline-block;
+      }
+      .kpi-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .kpi-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .kpi-card.highlight {
+        border-left: 3px solid var(--accent);
+      }
+      .kpi-label {
+        font-size: 12px;
+        color: var(--muted-foreground);
+      }
+      .kpi-num {
+        font-family: var(--font-mono);
+        font-size: 24px;
+        font-weight: 500;
+        color: var(--foreground);
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi-sub {
+        font-size: 12px;
+        color: var(--muted-foreground);
+      }
+
+      /* ===== Slide 6: Maqueta Inicio ===== */
+      .mock-browser {
+        flex: 1;
+        background: var(--background);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 18px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-height: 0;
+      }
+      .mock-logo-band {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--primary);
+      }
+      .mock-logo-band svg {
+        width: 100%;
+        max-width: 132px;
+        height: auto;
+        justify-self: center;
+      }
+      .mock-home-heading h3 {
+        font-size: clamp(22px, 2.2vw, 32px);
+        font-weight: 700;
+      }
+      .mock-home-heading p {
+        font-size: 14px;
+        color: var(--muted-foreground);
+        margin-top: 4px;
+      }
+      .mock-companies {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+        align-items: start;
+      }
+      .mock-viva-card {
+        background: var(--card);
+        border: 1px solid var(--primary);
+        border-radius: var(--radius-lg);
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition:
+          border-color 120ms ease,
+          background-color 120ms ease;
+      }
+      .mock-viva-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .mock-viva-top h4 {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .mock-ledger-pairs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 18px;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
+      }
+      .ledger-pair {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 13px;
+      }
+      .ledger-pair span {
+        color: var(--muted-foreground);
+      }
+      .ledger-pair strong {
+        font-family: var(--font-mono);
+        font-weight: 500;
+        color: var(--foreground);
+      }
+      .mock-upcoming-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .mock-upcoming-card {
+        background: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted-foreground);
+        font-size: 13.5px;
+      }
+
+      /* ===== Slide 7: Maqueta Empresa + Visor ===== */
+      .mock-split-shell {
+        display: grid;
+        grid-template-columns: 0.72fr 1.28fr;
+        gap: 16px;
+        flex: 1;
+        min-height: 0;
+      }
+      .sheet-index-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .sheet-index-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 10px;
+      }
+      .sheet-index-card.selected {
+        border-color: var(--primary);
+        background: #f8fbfb;
+      }
+      .sheet-idx {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent-text);
+        font-weight: 500;
+      }
+      .sheet-name {
+        font-family: var(--font-display);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .sheet-count {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--muted-foreground);
+        text-align: right;
+      }
+      .viewer-frame {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-height: 0;
+      }
+      .viewer-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        background: var(--background);
+      }
+      .mock-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .mock-table th {
+        text-align: left;
+        padding: 8px 10px;
+        background: var(--muted);
+        color: var(--foreground);
+        font-weight: 600;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .mock-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      .mock-table tr.section-band td {
+        background: var(--secondary);
+        color: var(--secondary-foreground);
+        font-weight: 600;
+        font-size: 11.5px;
+        padding: 5px 10px;
+      }
+      .mock-table tr.data-row {
+        cursor: pointer;
+        transition: background-color 120ms ease;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .mock-table tr.data-row:hover td {
+          background: #f3f7f6;
+        }
+      }
+      .mock-table tr.data-row.active-row td {
+        background: #eaf2f1;
+      }
+      .pct-cell {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+      .pct-track {
+        display: block;
+        width: 52px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--muted);
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .pct-fill {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+        border-radius: 3px;
+      }
+      .detail-sheet-overlay {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 240px;
+        background: var(--card);
+        border-left: 1px solid var(--border);
+        box-shadow: -4px 0 14px rgba(13, 36, 48, 0.08);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transform: translateX(100%);
+        transition: transform 240ms var(--ease-drawer);
+        overscroll-behavior: contain;
+      }
+      .detail-sheet-overlay.open {
+        transform: translateX(0);
+      }
+      .sheet-kv {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        font-size: 12px;
+      }
+      .sheet-kv span {
+        color: var(--muted-foreground);
+      }
+      .sheet-kv strong {
+        color: var(--foreground);
+        font-weight: 500;
+      }
+
+      /* ===== Botones / Badges / Inputs reales ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 14px;
+        border-radius: var(--radius-md);
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        font-weight: 500;
+        border: 1px solid transparent;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          color 120ms ease,
+          background-color 120ms ease,
+          border-color 120ms ease,
+          transform 120ms ease;
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: var(--primary-foreground);
+      }
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+      .btn-outline {
+        background: var(--card);
+        color: var(--foreground);
+        border-color: var(--input);
+      }
+      .btn-outline:hover {
+        background: var(--muted);
+      }
+      .btn-secondary {
+        background: var(--secondary);
+        color: var(--secondary-foreground);
+      }
+      .btn-destructive {
+        background: #fcebe9;
+        color: var(--destructive);
+        border-color: #f3c8c3;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: var(--radius-sm);
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .badge-primary {
+        background: var(--primary);
+        color: var(--primary-foreground);
+      }
+      .badge-secondary {
+        background: var(--secondary);
+        color: var(--secondary-foreground);
+      }
+      .badge-accent {
+        background: #fae8cf;
+        color: var(--accent-text);
+      }
+      .badge-outline {
+        border: 1px solid var(--border);
+        color: var(--muted-foreground);
+        background: var(--card);
+      }
+
+      /* ===== Slide 8: Biblioteca 20 componentes ===== */
+      .comp-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .comp-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .comp-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted-foreground);
+      }
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .field-label {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--foreground);
+      }
+      .mock-input {
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid var(--input);
+        border-radius: var(--radius-sm);
+        background: var(--card);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        color: var(--foreground);
+      }
+      .mock-input.invalid {
+        border-color: var(--destructive);
+      }
+      .field-error {
+        font-size: 11.5px;
+        color: var(--destructive);
+      }
+      .otp-row {
+        display: flex;
+        gap: 6px;
+      }
+      .otp-slot {
+        width: 34px;
+        height: 40px;
+        border: 1px solid var(--input);
+        border-radius: var(--radius-sm);
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .otp-slot.filled {
+        border-color: var(--primary);
+      }
+      .mock-alert {
+        padding: 9px 11px;
+        border-radius: var(--radius-sm);
+        border: 1px solid #e6c68a;
+        background: #fdf6e7;
+        font-size: 12px;
+        line-height: 1.4;
+        color: #5b3b04;
+      }
+      .skeleton-line {
+        height: 12px;
+        border-radius: 3px;
+        background: var(--muted);
+      }
+      .inventory-strip {
+        margin-top: 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 10px 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+      .inv-chip {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        padding: 3px 7px;
+        border-radius: var(--radius-sm);
+        background: var(--background);
+        border: 1px solid var(--border);
+        color: var(--foreground);
+      }
+      .inv-chip.done {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: #eef5f5;
+      }
+
+      /* ===== Slide 9: Motion + A11y ===== */
+      .motion-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      .motion-table th,
+      .motion-table td {
+        text-align: left;
+        padding: 7px 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .motion-table th {
+        color: var(--muted-foreground);
+        font-weight: 500;
+      }
+      .demo-stage {
+        background: var(--background);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .demo-box-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .demo-box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px;
+        font-size: 12px;
+        font-weight: 500;
+        text-align: center;
+      }
+      .demo-box.run {
+        animation: enterLedger 320ms var(--ease-out) both;
+      }
+      .demo-box.run.d2 {
+        animation-delay: 40ms;
+      }
+      .demo-box.run.d3 {
+        animation-delay: 80ms;
+      }
+      .motion-reduced .demo-box.run {
+        animation-name: fadeOnly;
+      }
+
+      /* ===== Slide 10: Roadmap ===== */
+      .roadmap-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        flex: 1;
+      }
+      .phase-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .phase-card.next {
+        border-top: 3px solid var(--primary);
+      }
+      .phase-card.later {
+        border-top: 3px solid var(--accent);
+      }
+      .task-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .task-item {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        align-items: start;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .task-code {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--primary);
+        background: #eef5f5;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 2px 6px;
+      }
+      .closing-bar {
+        margin-top: 14px;
+        background: var(--primary);
+        color: var(--primary-foreground);
+        border-radius: var(--radius-md);
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13.5px;
+      }
+
+      /* ===== Controles inferiores ===== */
+      .nav-controls {
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 10px;
+        z-index: 1200;
+      }
+      .nav-btn {
+        min-width: 36px;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          background-color 120ms ease,
+          border-color 120ms ease,
+          color 120ms ease;
+      }
+      .nav-btn:hover:not(:disabled) {
+        background: var(--secondary);
+        border-color: var(--primary);
+      }
+      .nav-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .nav-btn:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+      .slide-counter {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--muted-foreground);
+        min-width: 58px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .nav-dots {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 4px;
+      }
+      .nav-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        border: none;
+        background: var(--border);
+        cursor: pointer;
+        padding: 0;
+        transition:
+          background-color 120ms ease,
+          transform 120ms ease;
+      }
+      .nav-dot.active {
+        background: var(--primary);
+        transform: scale(1.25);
+      }
+      .nav-dot:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      /* Responsive móvil / tablet */
+      @media (max-width: 900px) {
+        .deck-viewport {
+          padding: 10px 10px 76px;
+          align-items: stretch;
+        }
+        .slide-deck {
+          width: 100%;
+          height: 100%;
+          aspect-ratio: auto;
+        }
+        .cover-meta-grid,
+        .two-col,
+        .swatch-grid,
+        .contrast-strip,
+        .chart-layout,
+        .mock-companies,
+        .mock-upcoming-col,
+        .mock-split-shell,
+        .comp-grid,
+        .roadmap-grid {
+          grid-template-columns: 1fr;
+        }
+        .cover-logo-band,
+        .mock-logo-band {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .nav-dots {
+          display: none;
+        }
+        .nav-btn {
+          min-width: 44px;
+          height: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 180ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .slide.active .stagger-1,
+        .slide.active .stagger-2,
+        .slide.active .stagger-3 {
+          animation-name: fadeOnly !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#deck-main">Saltar a la presentación</a>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <main class="deck-viewport" id="deck-main">
+      <div class="slide-deck" id="slideDeck" aria-live="polite">
+        <!-- SLIDE 1: PORTADA -->
+        <section class="slide active" aria-label="Diapositiva 1: Portada">
+          <div class="cover-logo-band stagger-1" aria-label="Banda de logos del Grupo1A">
+            <div class="cover-logo-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" role="img" aria-label="Logo de Viva1A">
+                <rect x="1" y="1" width="218" height="62" rx="10" stroke="#0B5563" stroke-width="2" />
+                <rect x="14" y="14" width="36" height="36" rx="8" fill="#0B5563" />
+                <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial, sans-serif" font-size="17" font-weight="700" fill="#F7FBFB">V1</text>
+                <text x="64" y="39" font-family="Red Hat Display, Arial, sans-serif" font-size="24" font-weight="700" fill="#0D2430">Viva1A</text>
+              </svg>
+            </div>
+            <div class="cover-logo-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" role="img" aria-label="Logo de Empresa 2">
+                <rect x="1" y="1" width="218" height="62" rx="10" stroke="#7D9199" stroke-width="2" />
+                <rect x="14" y="14" width="36" height="36" rx="8" fill="#7D9199" />
+                <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">E2</text>
+                <text x="64" y="39" font-family="Commissioner, Arial, sans-serif" font-size="21" font-weight="600" fill="#4E6670">Empresa 2</text>
+              </svg>
+            </div>
+            <div class="cover-logo-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" role="img" aria-label="Logo de Empresa 3">
+                <rect x="1" y="1" width="218" height="62" rx="10" stroke="#7D9199" stroke-width="2" />
+                <rect x="14" y="14" width="36" height="36" rx="8" fill="#7D9199" />
+                <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">E3</text>
+                <text x="64" y="39" font-family="Commissioner, Arial, sans-serif" font-size="21" font-weight="600" fill="#4E6670">Empresa 3</text>
+              </svg>
+            </div>
+            <div class="cover-logo-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" role="img" aria-label="Logo de Empresa 4">
+                <rect x="1" y="1" width="218" height="62" rx="10" stroke="#7D9199" stroke-width="2" />
+                <rect x="14" y="14" width="36" height="36" rx="8" fill="#7D9199" />
+                <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">E4</text>
+                <text x="64" y="39" font-family="Commissioner, Arial, sans-serif" font-size="21" font-weight="600" fill="#4E6670">Empresa 4</text>
+              </svg>
+            </div>
+            <div class="cover-logo-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" role="img" aria-label="Logo de Empresa 5">
+                <rect x="1" y="1" width="218" height="62" rx="10" stroke="#7D9199" stroke-width="2" />
+                <rect x="14" y="14" width="36" height="36" rx="8" fill="#7D9199" />
+                <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">E5</text>
+                <text x="64" y="39" font-family="Commissioner, Arial, sans-serif" font-size="21" font-weight="600" fill="#4E6670">Empresa 5</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="cover-hero stagger-2">
+            <span class="cover-kicker">Propuesta de diseño para la Fase 4</span>
+            <h1 translate="no">Estructura Financiera Grupo1A</h1>
+            <p class="cover-lead">
+              Sistema visual, arquitectura de vistas, biblioteca de componentes y reglas de
+              movimiento bajo el concepto de libro contable clínico antes de construir la tarea
+              T4.1 en React.
+            </p>
+          </div>
+
+          <div class="cover-meta-grid stagger-3">
+            <div class="meta-cell">
+              <span class="meta-label">Concepto</span>
+              <span class="meta-value">Libro contable clínico</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Stack frontend</span>
+              <span class="meta-value">React 19, Tailwind v4, shadcn/ui</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Enrutamiento</span>
+              <span class="meta-value">react-router-dom v7</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Versión vigente Viva1A</span>
+              <span class="meta-value mono" translate="no">V872026 (669 registros)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 2: PRINCIPIOS Y ANTI-PATRONES -->
+        <section class="slide" aria-label="Diapositiva 2: Dirección visual">
+          <header class="slide-header">
+            <div class="slide-header-copy">
+              <span class="slide-section-label">Dirección visual</span>
+              <h2>Qué define al libro contable clínico</h2>
+            </div>
+            <span class="slide-folio">02 / 10</span>
+          </header>
+          <div class="slide-body two-col stagger-1">
+            <div class="panel">
+              <div class="panel-title">Principios propios de Grupo1A</div>
+              <ul class="principle-list">
+                <li class="principle-row">
+                  <strong>1. Jerarquía por línea y proporción, no por sombras</strong>
+                  <span>Regla de 2 px petróleo bajo los 5 logos, bordes de 1 px y radios diferenciados según importancia (4 px, 8 px, 14 px).</span>
+                </li>
+                <li class="principle-row">
+                  <strong>2. Los 5 logos son la firma memorable</strong>
+                  <span>Todo lo demás permanece sobrio y silencioso para que códigos, versiones y porcentajes dominen la lectura.</span>
+                </li>
+                <li class="principle-row">
+                  <strong>3. Un dato, una alineación</strong>
+                  <span>Códigos, IDs de carga, fechas y porcentajes en Reddit Mono con números tabulares; etiquetas en Commissioner.</span>
+                </li>
+                <li class="principle-row">
+                  <strong>4. Numeración solo cuando existe secuencia real</strong>
+                  <span>Índices 01 a 04 exclusivos del catálogo de hojas devuelto por la API. Cero numeración decorativa.</span>
+                </li>
+                <li class="principle-row">
+                  <strong>5. Movimiento reservado a lo significativo</strong>
+                  <span>Una entrada orquestada en inicio y respuestas cortas en overlays. Sin animaciones al filtrar ni paginar.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">Patrones genéricos descartados</div>
+              <ul class="avoid-list">
+                <li class="avoid-item">
+                  <span class="avoid-mark">×</span>
+                  <span>Fondo crema cálido con terracota o tema oscuro con neón.</span>
+                </li>
+                <li class="avoid-item">
+                  <span class="avoid-mark">×</span>
+                  <span>Tarjetas SaaS idénticas con sombra gris suave y degradados de adorno.</span>
+                </li>
+                <li class="avoid-item">
+                  <span class="avoid-mark">×</span>
+                  <span>Etiquetas en MAYÚSCULAS tipo eyebrow encima de cada encabezado.</span>
+                </li>
+                <li class="avoid-item">
+                  <span class="avoid-mark">×</span>
+                  <span>Cadenas con puntos medios («A · B · C») o flechas «→» pegadas al texto del botón.</span>
+                </li>
+                <li class="avoid-item">
+                  <span class="avoid-mark">×</span>
+                  <span>Acentuar una sola palabra del titular con otro color o itálica.</span>
+                </li>
+              </ul>
+              <div class="decision-note">
+                <strong>Ajuste aplicado sobre el borrador F0:</strong> se elimina el
+                <span class="mono">uppercase tracking-wide</span> de <span class="mono">App.tsx</span>
+                y los puntos medios de los wireframes ASCII para usar pares clave-valor alineados.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3: PALETA Y CONTRASTE AA -->
+        <section class="slide" aria-label="Diapositiva 3: Paleta y contraste">
+          <header class="slide-header">
+            <div class="slide-header-copy">
+              <span class="slide-section-label">Tokens de color</span>
+              <h2>Paleta clínica con contraste WCAG AA verificado</h2>
+            </div>
+            <span class="slide-folio">03 / 10</span>
+          </header>
+          <div class="slide-body stagger-1">
+            <div class="swatch-grid">
+              <div class="swatch-card">
+                <div class="swatch-color" style="background: #f3f6f5; color: #0d2430">
+                  <span class="swatch-hex">#F3F6F5</span>
+                  <span class="small">Niebla clínica</span>
+                </div>
+                <div class="swatch-body">
+                  <div class="swatch-name">Lienzo general</div>
+                  <div class="swatch-token">--background</div>
+                  <div class="swatch-role">Fondo frío clínico que reduce fatiga en tablas largas.</div>
+                </div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background: #0d2430; color: #f7fbfb">
+                  <span class="swatch-hex">#0D2430</span>
+                  <span class="small">Tinta</span>
+                </div>
+                <div class="swatch-body">
+                  <div class="swatch-name">Texto principal</div>
+                  <div class="swatch-token">--foreground</div>
+                  <div class="swatch-role">Encabezados, códigos, cifras y filas activas.</div>
+                </div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background: #ffffff; color: #0d2430">
+                  <span class="swatch-hex">#FFFFFF</span>
+                  <span class="small">Papel contable</span>
+                </div>
+                <div class="swatch-body">
+                  <div class="swatch-name">Superficie</div>
+                  <div class="swatch-token">--card</div>
+                  <div class="swatch-role">Contenedor de tablas, fichas y diálogos.</div>
+                </div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background: #0b5563; color: #f7fbfb">
+                  <span class="swatch-hex">#0B5563</span>
+                  <span class="small">Petróleo</span>
+                </div>
+                <div class="swatch-body">
+                  <div class="swatch-name">Acción primaria</div>
+                  <div class="swatch-token">--primary (hover #08424E)</div>
+                  <div class="swatch-role">Botones principales, enlaces, foco y línea de identidad.</div>
+                </div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background: #c97a12; color: #1b1203">
+                  <span class="swatch-hex">#C97A12</span>
+                  <span class="small">Ámbar gráfico</span>
+                </div>
+                <div class="swatch-body">
+                  <div class="swatch-name">Acento visual</div>
+                  <div class="swatch-token">--accent (texto AA #8A5306)</div>
+                  <div class="swatch-role">Barras de participación y foco de versión vigente.</div>
+                </div>
+              </div>
+              <div class="swatch-card">
+                <div class="swatch-color" style="background: #cfdddc; color: #0d2430">
+                  <span class="swatch-hex">#CFDDDC</span>
+                  <span class="small">Regla</span>
+                </div>
+                <div class="swatch-body">
+                  <div class="swatch-name">Bordes y divisores</div>
+                  <div class="swatch-token">--border (input #B9CBCA)</div>
+                  <div class="swatch-role">Separadores de 1 px entre filas, campos y módulos.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contrast-strip" aria-label="Razones de contraste calculadas">
+              <div class="contrast-chip">
+                <span class="contrast-pair">Tinta sobre Papel</span>
+                <span class="contrast-val">16.0:1</span>
+                <span class="contrast-badge">AAA texto</span>
+              </div>
+              <div class="contrast-chip">
+                <span class="contrast-pair">Petróleo sobre Papel</span>
+                <span class="contrast-val">8.4:1</span>
+                <span class="contrast-badge">AAA texto</span>
+              </div>
+              <div class="contrast-chip">
+                <span class="contrast-pair">Muted sobre Papel</span>
+                <span class="contrast-val">6.1:1</span>
+                <span class="contrast-badge">AA texto</span>
+              </div>
+              <div class="contrast-chip">
+                <span class="contrast-pair">Ámbar texto (#8A5306)</span>
+                <span class="contrast-val">6.3:1</span>
+                <span class="contrast-badge">AA texto pequeño</span>
+              </div>
+              <div class="contrast-chip">
+                <span class="contrast-pair">Ámbar barra (#C97A12)</span>
+                <span class="contrast-val">3.3:1</span>
+                <span class="contrast-badge graph">Solo gráfico</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 4: TIPOGRAFÍA, RADIOS Y ESPACIADO -->
+        <section class="slide" aria-label="Diapositiva 4: Tipografía y radios">
+          <header class="slide-header">
+            <div class="slide-header-copy">
+              <span class="slide-section-label">Tipografía y geometría</span>
+              <h2>Tres familias locales sin dependencias externas</h2>
+            </div>
+            <span class="slide-folio">04 / 10</span>
+          </header>
+          <div class="slide-body two-col stagger-1">
+            <div class="type-stack">
+              <div class="type-card">
+                <div class="type-meta">
+                  <span>Display y títulos de vista</span>
+                  <span class="mono">Red Hat Display 600, 700</span>
+                </div>
+                <div class="sample-display">Estructura Financiera Grupo1A</div>
+                <span class="small muted">Incluye text-wrap: balance para evitar líneas huérfanas.</span>
+              </div>
+              <div class="type-card">
+                <div class="type-meta">
+                  <span>Cuerpo, botones y formularios</span>
+                  <span class="mono">Commissioner 400, 500, 600</span>
+                </div>
+                <div class="sample-sans">
+                  Consulta las hojas vigentes por sucursal, proyecto, área de negocio o centro de
+                  costos con filtros sincronizados en la dirección URL.
+                </div>
+                <span class="small muted">Ancho de lectura menor a 80 caracteres por línea.</span>
+              </div>
+              <div class="type-card">
+                <div class="type-meta">
+                  <span>Códigos, versiones, IDs y porcentajes</span>
+                  <span class="mono">Reddit Mono 400, 500</span>
+                </div>
+                <div class="sample-mono" translate="no">
+                  <span>V872026</span>
+                  <span>C-000019</span>
+                  <span>11010202</span>
+                  <span>1106003</span>
+                  <span>100 %</span>
+                </div>
+                <span class="small muted">Siempre con font-variant-numeric: tabular-nums.</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">Escala y radios por jerarquía</div>
+              <table class="scale-table">
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Tamaño</th>
+                    <th>Uso</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">text-xs</td>
+                    <td class="mono">12 / 16</td>
+                    <td>Apoyo, metadatos</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">text-sm</td>
+                    <td class="mono">14 / 20</td>
+                    <td>Tabla y filtros</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">text-base</td>
+                    <td class="mono">16 / 24</td>
+                    <td>Cuerpo principal</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">text-2xl</td>
+                    <td class="mono">24 / 32</td>
+                    <td>Secciones</td>
+                  </tr>
+                  <tr>
+                    <td class="mono">text-5xl</td>
+                    <td class="mono">48 / 52</td>
+                    <td>Título de inicio</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="radius-row">
+                <div class="radius-box" style="border-radius: 4px">
+                  <span class="mono small">4 px</span>
+                  <span class="small muted">Campos, badges</span>
+                </div>
+                <div class="radius-box" style="border-radius: 8px">
+                  <span class="mono small">8 px</span>
+                  <span class="small muted">Botones, hojas</span>
+                </div>
+                <div class="radius-box" style="border-radius: 14px">
+                  <span class="mono small">14 px</span>
+                  <span class="small muted">Viva1A</span>
+                </div>
+              </div>
+
+              <div class="scale-bar-row">
+                <span>Escala:</span>
+                <span class="scale-bar" style="width: 4px"></span>
+                <span class="scale-bar" style="width: 8px"></span>
+                <span class="scale-bar" style="width: 12px"></span>
+                <span class="scale-bar" style="width: 16px"></span>
+                <span class="scale-bar" style="width: 24px"></span>
+                <span class="scale-bar" style="width: 32px"></span>
+                <span class="scale-bar" style="width: 48px"></span>
+                <span class="muted">4–64 px</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5: DATOS REALES CHART.JS -->
+        <section class="slide" aria-label="Diapositiva 5: Datos reales de Viva1A">
+          <header class="slide-header">
+            <div class="slide-header-copy">
+              <span class="slide-section-label">Contexto real (docs/04-ingesta-excel.md)</span>
+              <h2>Por qué la tabla necesita facetas y códigos fijos</h2>
+            </div>
+            <span class="slide-folio">05 / 10</span>
+          </header>
+          <div class="slide-body chart-layout stagger-1">
+            <div class="chart-panel">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+                <strong style="font-size: 14px">Registros por versión vigente de Viva1A (19 archivos)</strong>
+                <span class="mono small muted" translate="no">V632025 – V872026</span>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="versionesChart" aria-label="Evolución de registros por hoja entre V632025 y V872026"></canvas>
+                <div id="chartFallback" style="display: none; height: 100%; align-items: center; justify-content: center; color: #4e6670; font-size: 13px">
+                  Vista gráfica no disponible sin conexión CDN. Totales reales en las tarjetas laterales.
+                </div>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot" style="background: #0b5563"></span>Cuentas Médicas</span>
+                <span class="legend-item"><span class="legend-dot" style="background: #4e6670"></span>Regionales</span>
+                <span class="legend-item"><span class="legend-dot" style="background: #c97a12"></span>Proceso Especiales</span>
+                <span class="legend-item"><span class="legend-dot" style="background: #1c7c54"></span>Proyectos Marcha</span>
+              </div>
+            </div>
+
+            <div class="kpi-stack">
+              <div class="kpi-card highlight">
+                <span class="kpi-label">Versión vigente</span>
+                <span class="kpi-num" translate="no">V872026</span>
+                <span class="kpi-sub">669 registros en 4 hojas</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Acumulado histórico</span>
+                <span class="kpi-num">10.634</span>
+                <span class="kpi-sub">19 versiones importadas</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Hoja más grande</span>
+                <span class="kpi-num">389</span>
+                <span class="kpi-sub">Cuentas Médicas (58 % del total)</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Crecimiento desde V632025</span>
+                <span class="kpi-num">+34,9 %</span>
+                <span class="kpi-sub">Proceso Especiales pasó de 41 a 138 filas</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 6: MAQUETA INICIO -->
+        <section class="slide" aria-label="Diapositiva 6: Maqueta vista de inicio">
+          <header class="slide-header">
+            <div class="slide-header-copy">
+              <span class="slide-section-label">Maqueta de pantalla (T4.2)</span>
+              <h2>Inicio: identidad primero y jerarquía asimétrica</h2>
+            </div>
+            <span class="slide-folio">06 / 10</span>
+          </header>
+          <div class="slide-body stagger-1">
+            <div class="mock-browser" aria-label="Vista previa de la ruta raíz /">
+              <div class="mock-logo-band">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="218" height="62" rx="10" stroke="#0B5563" stroke-width="2" />
+                  <rect x="14" y="14" width="36" height="36" rx="8" fill="#0B5563" />
+                  <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial" font-size="17" font-weight="700" fill="#F7FBFB">V1</text>
+                  <text x="64" y="39" font-family="Red Hat Display, Arial" font-size="24" font-weight="700" fill="#0D2430">Viva1A</text>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="218" height="62" rx="10" stroke="#B9CBCA" stroke-width="2" />
+                  <rect x="14" y="14" width="36" height="36" rx="8" fill="#7D9199" />
+                  <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial" font-size="17" font-weight="700" fill="#FFFFFF">E2</text>
+                  <text x="64" y="39" font-family="Commissioner, Arial" font-size="21" font-weight="600" fill="#4E6670">Empresa 2</text>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="218" height="62" rx="10" stroke="#B9CBCA" stroke-width="2" />
+                  <rect x="14" y="14" width="36" height="36" rx="8" fill="#7D9199" />
+                  <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial" font-size="17" font-weight="700" fill="#FFFFFF">E3</text>
+                  <text x="64" y="39" font-family="Commissioner, Arial" font-size="21" font-weight="600" fill="#4E6670">Empresa 3</text>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="218" height="62" rx="10" stroke="#B9CBCA" stroke-width="2" />
+                  <rect x="14" y="14" width="36" height="36" rx="8" fill="#7D9199" />
+                  <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial" font-size="17" font-weight="700" fill="#FFFFFF">E4</text>
+                  <text x="64" y="39" font-family="Commissioner, Arial" font-size="21" font-weight="600" fill="#4E6670">Empresa 4</text>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="218" height="62" rx="10" stroke="#B9CBCA" stroke-width="2" />
+                  <rect x="14" y="14" width="36" height="36" rx="8" fill="#7D9199" />
+                  <text x="32" y="38" text-anchor="middle" font-family="Red Hat Display, Arial" font-size="17" font-weight="700" fill="#FFFFFF">E5</text>
+                  <text x="64" y="39" font-family="Commissioner, Arial" font-size="21" font-weight="600" fill="#4E6670">Empresa 5</text>
+                </svg>
+              </div>
+
+              <div class="mock-home-heading">
+                <h3 translate="no">Estructura Financiera Grupo1A</h3>
+                <p>Consulta las hojas de estructura financiera por empresa y versión.</p>
+              </div>
+
+              <div class="mock-companies">
+                <div class="mock-viva-card">
+                  <div class="mock-viva-top">
+                    <h4 translate="no">Viva1A</h4>
+                    <span class="badge badge-accent">Vigente</span>
+                  </div>
+                  <div class="mock-ledger-pairs">
+                    <div class="ledger-pair">
+                      <span>Versión vigente</span>
+                      <strong translate="no">V872026</strong>
+                    </div>
+                    <div class="ledger-pair">
+                      <span>Total versiones</span>
+                      <strong>19</strong>
+                    </div>
+                    <div class="ledger-pair">
+                      <span>Hojas activas</span>
+                      <strong>4</strong>
+                    </div>
+                    <div class="ledger-pair">
+                      <span>Registros vigentes</span>
+                      <strong>669</strong>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto">
+                    <span class="small muted">Última carga <span class="mono" translate="no">C-000019</span></span>
+                    <span class="btn btn-primary" aria-hidden="true">Explorar estructura</span>
+                  </div>
+                </div>
+
+                <div class="mock-upcoming-col">
+                  <div class="mock-upcoming-card">
+                    <span>Empresa 2</span>
+                    <span class="badge badge-outline">Próximamente</span>
+                  </div>
+                  <div class="mock-upcoming-card">
+                    <span>Empresa 3</span>
+                    <span class="badge badge-outline">Próximamente</span>
+                  </div>
+                  <div class="mock-upcoming-card">
+                    <span>Empresa 4</span>
+                    <span class="badge badge-outline">Próximamente</span>
+                  </div>
+                  <div class="mock-upcoming-card">
+                    <span>Empresa 5</span>
+                    <span class="badge badge-outline">Próximamente</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 7: MAQUETA EMPRESA + VISOR INTERACTIVO -->
+        <section class="slide" aria-label="Diapositiva 7: Catálogo y visor de hoja">
+          <header class="slide-header">
+            <div class="slide-header-copy">
+              <span class="slide-section-label">Maqueta interactiva (T4.3 y T4.4)</span>
+              <h2>Índice de hojas y tabla contable con detalle lateral</h2>
+            </div>
+            <span class="slide-folio">07 / 10</span>
+          </header>
+          <div class="slide-body mock-split-shell stagger-1">
+            <div class="panel" style="gap: 10px">
+              <div class="panel-title">Catálogo de Viva1A (desde la API)</div>
+              <div class="sheet-index-grid">
+                <div class="sheet-index-card selected">
+                  <span class="sheet-idx">01</span>
+                  <div>
+                    <div class="sheet-name">Regionales</div>
+                    <div class="small muted">Con % de estructura</div>
+                  </div>
+                  <div class="sheet-count">139</div>
+                </div>
+                <div class="sheet-index-card">
+                  <span class="sheet-idx">02</span>
+                  <div>
+                    <div class="sheet-name">Proceso Especiales</div>
+                    <div class="small muted">Con centro de costos</div>
+                  </div>
+                  <div class="sheet-count">138</div>
+                </div>
+                <div class="sheet-index-card">
+                  <span class="sheet-idx">03</span>
+                  <div>
+                    <div class="sheet-name">Proyectos Marcha</div>
+                    <div class="small muted">Con % de estructura</div>
+                  </div>
+                  <div class="sheet-count">3</div>
+                </div>
+                <div class="sheet-index-card">
+                  <span class="sheet-idx">04</span>
+                  <div>
+                    <div class="sheet-name">Cuentas Médicas</div>
+                    <div class="small muted">Regional, zonal, asegurador</div>
+                  </div>
+                  <div class="sheet-count">389</div>
+                </div>
+              </div>
+              <p class="small muted" style="margin-top: auto">
+                Haz clic en una fila de la tabla para abrir el <span class="mono">Sheet</span> de
+                detalle simulado.
+              </p>
+            </div>
+
+            <div class="viewer-frame">
+              <div class="viewer-toolbar">
+                <div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+                  <strong style="font-family: var(--font-display); font-size: 15px">Regionales</strong>
+                  <span class="badge badge-secondary mono" translate="no">V872026</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <span class="small muted mono">139 registros</span>
+                  <button type="button" class="btn btn-outline" id="toggleSheetBtn" style="height: 30px; font-size: 12px; padding: 0 10px">
+                    Ver detalle
+                  </button>
+                </div>
+              </div>
+
+              <table class="mock-table" aria-label="Ejemplo de tabla de Regionales">
+                <thead>
+                  <tr>
+                    <th scope="col">Cód. sucursal</th>
+                    <th scope="col">Sucursal</th>
+                    <th scope="col">Cód. proyecto</th>
+                    <th scope="col">Área de negocio</th>
+                    <th scope="col" style="text-align: right">% estructura</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="section-band">
+                    <td colspan="5">Sección: REGIONAL COSTA</td>
+                  </tr>
+                  <tr class="data-row active-row" data-row-idx="0" tabindex="0">
+                    <td class="mono">11010202</td>
+                    <td>SL - Calle 30</td>
+                    <td class="mono">1106003</td>
+                    <td>Pgp-Subsidiado</td>
+                    <td>
+                      <div class="pct-cell">
+                        <span class="pct-track"><span class="pct-fill" style="width: 100%"></span></span>
+                        <span>100 %</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="data-row" data-row-idx="1" tabindex="0">
+                    <td class="mono">11010204</td>
+                    <td>Ejemplo sede (demo)</td>
+                    <td class="mono">1106003</td>
+                    <td>Pgp-Contributivo</td>
+                    <td>
+                      <div class="pct-cell">
+                        <span class="pct-track"><span class="pct-fill" style="width: 65%"></span></span>
+                        <span>65 %</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="data-row" data-row-idx="2" tabindex="0">
+                    <td class="mono">11010204</td>
+                    <td>Ejemplo sede (demo)</td>
+                    <td class="mono">1106009</td>
+                    <td>Evento</td>
+                    <td>
+                      <div class="pct-cell">
+                        <span class="pct-track"><span class="pct-fill" style="width: 35%"></span></span>
+                        <span>35 %</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="detail-sheet-overlay" id="detailSheet" aria-label="Panel lateral de detalle de registro">
+                <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 8px">
+                  <strong style="font-family: var(--font-display); font-size: 14px">Detalle de registro</strong>
+                  <button type="button" class="btn btn-outline" id="closeSheetBtn" style="height: 26px; padding: 0 8px; font-size: 12px" aria-label="Cerrar panel de detalle">
+                    Cerrar
+                  </button>
+                </div>
+                <div class="sheet-kv"><span>Sección</span><strong id="dsSeccion">REGIONAL COSTA</strong></div>
+                <div class="sheet-kv"><span>Sucursal</span><strong id="dsSucursal">11010202 / SL - Calle 30</strong></div>
+                <div class="sheet-kv"><span>Proyecto</span><strong id="dsProyecto">1106003 / Contrato Mutual Especialidades</strong></div>
+                <div class="sheet-kv"><span>Área de negocio</span><strong id="dsArea">110201 / Pgp-Subsidiado</strong></div>
+                <div class="sheet-kv"><span>Participación</span><strong class="mono" id="dsPct">100 %</strong></div>
+                <div class="sheet-kv"><span>Trazabilidad</span><strong class="mono" id="dsMeta">Fila Excel 13 / C-000019</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8: BIBLIOTECA DE 20 COMPONENTES -->
+        <section class="slide" aria-label="Diapositiva 8: Componentes shadcn/ui">
+          <header class="slide-header">
+            <div class="slide-header-copy">
+              <span class="slide-section-label">Tarea T4.1 (shadcn/ui radix-vega)</span>
+              <h2>Especímenes estilizados e inventario de 20 componentes</h2>
+            </div>
+            <span class="slide-folio">08 / 10</span>
+          </header>
+          <div class="slide-body stagger-1">
+            <div class="comp-grid">
+              <div class="comp-card">
+                <div class="comp-title">Button y Badge</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <button type="button" class="btn btn-primary">Confirmar carga</button>
+                  <button type="button" class="btn btn-outline">Limpiar filtros</button>
+                  <button type="button" class="btn btn-destructive">Cancelar</button>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px">
+                  <span class="badge badge-primary">Vigente</span>
+                  <span class="badge badge-secondary">Reemplazada</span>
+                  <span class="badge badge-accent mono" translate="no">V872026</span>
+                  <span class="badge badge-outline">Próximamente</span>
+                </div>
+              </div>
+
+              <div class="comp-card">
+                <div class="comp-title">Field, Input y validación inline</div>
+                <div class="field-group">
+                  <label class="field-label" for="demoCedula">Cédula</label>
+                  <input
+                    id="demoCedula"
+                    class="mock-input invalid"
+                    type="text"
+                    inputmode="numeric"
+                    value="12345"
+                    aria-invalid="true"
+                  />
+                  <span class="field-error">Ingresa tu número de identificación sin puntos.</span>
+                </div>
+              </div>
+
+              <div class="comp-card">
+                <div class="comp-title">InputOTP (Paso 2 de carga en F5)</div>
+                <div class="otp-row" aria-label="Ejemplo de código de verificación de 6 dígitos">
+                  <span class="otp-slot filled">0</span>
+                  <span class="otp-slot filled">4</span>
+                  <span class="otp-slot filled">2</span>
+                  <span class="otp-slot">_</span>
+                  <span class="otp-slot">_</span>
+                  <span class="otp-slot">_</span>
+                </div>
+                <span class="small muted">Enviado al correo registrado. Vence en 10 minutos.</span>
+              </div>
+
+              <div class="comp-card">
+                <div class="comp-title">Alert de reemplazo de versión</div>
+                <div class="mock-alert">
+                  La versión <strong class="mono" translate="no">V872026</strong> ya existe. La
+                  carga <strong class="mono" translate="no">C-000019</strong> quedará marcada como
+                  reemplazada en el historial.
+                </div>
+              </div>
+
+              <div class="comp-card">
+                <div class="comp-title">Skeleton de tabla en carga</div>
+                <div style="display: flex; flex-direction: column; gap: 8px">
+                  <div class="skeleton-line" style="width: 100%; background: var(--secondary)"></div>
+                  <div class="skeleton-line" style="width: 88%"></div>
+                  <div class="skeleton-line" style="width: 94%"></div>
+                  <div class="skeleton-line" style="width: 72%"></div>
+                </div>
+              </div>
+
+              <div class="comp-card">
+                <div class="comp-title">Breadcrumb y estado vacío</div>
+                <div class="small muted">Inicio / Viva1A / <strong style="color: var(--foreground)">Regionales</strong></div>
+                <div style="padding: 8px 10px; background: var(--background); border: 1px dashed var(--border); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 4px">
+                  <strong style="font-size: 12.5px">No hay registros con estos filtros</strong>
+                  <span class="small muted">Ajusta la búsqueda o limpia los filtros activos.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="inventory-strip" aria-label="Inventario de los 20 componentes de T4.1">
+              <span class="small" style="font-weight: 600; margin-right: 4px">Inventario T4.1 (1 existente, 19 por instalar):</span>
+              <span class="inv-chip done">button</span>
+              <span class="inv-chip">card</span>
+              <span class="inv-chip">badge</span>
+              <span class="inv-chip">input</span>
+              <span class="inv-chip">field</span>
+              <span class="inv-chip">select</span>
+              <span class="inv-chip">popover</span>
+              <span class="inv-chip">command</span>
+              <span class="inv-chip">table</span>
+              <span class="inv-chip">sheet</span>
+              <span class="inv-chip">drawer</span>
+              <span class="inv-chip">dialog</span>
+              <span class="inv-chip">alert-dialog</span>
+              <span class="inv-chip">empty</span>
+              <span class="inv-chip">alert</span>
+              <span class="inv-chip">skeleton</span>
+              <span class="inv-chip">pagination</span>
+              <span class="inv-chip">breadcrumb</span>
+              <span class="inv-chip">sonner</span>
+              <span class="inv-chip">input-otp</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 9: MOVIMIENTO Y ACCESIBILIDAD -->
+        <section class="slide" aria-label="Diapositiva 9: Movimiento y accesibilidad">
+          <header class="slide-header">
+            <div class="slide-header-copy">
+              <span class="slide-section-label">animate y web-design-guidelines</span>
+              <h2>Qué se mueve, qué no y controles de accesibilidad</h2>
+            </div>
+            <span class="slide-folio">09 / 10</span>
+          </header>
+          <div class="slide-body two-col stagger-1">
+            <div class="panel">
+              <div class="panel-title">Presupuesto de movimiento</div>
+              <table class="motion-table">
+                <thead>
+                  <tr>
+                    <th>Interacción</th>
+                    <th>Decisión</th>
+                    <th>Curva y duración</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Filtrar, ordenar, paginar, teclado</td>
+                    <td><strong>Sin animación</strong></td>
+                    <td class="mono">0 ms</td>
+                  </tr>
+                  <tr>
+                    <td>Entrada de inicio (logos + título)</td>
+                    <td>Transform + opacity</td>
+                    <td class="mono">320 ms ease-out</td>
+                  </tr>
+                  <tr>
+                    <td>Hover / press (solo puntero fino)</td>
+                    <td>Color y borde</td>
+                    <td class="mono">120 ms ease</td>
+                  </tr>
+                  <tr>
+                    <td>Popover, Select, Dialog</td>
+                    <td>scale(0.95) + opacity</td>
+                    <td class="mono">150–160 ms ease-out</td>
+                  </tr>
+                  <tr>
+                    <td>Sheet lateral / Drawer móvil</td>
+                    <td>translate + opacity</td>
+                    <td class="mono">240 ms ease-drawer</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="demo-stage">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px">
+                  <button type="button" class="btn btn-primary" id="replayMotionBtn" style="height: 32px; font-size: 12.5px">
+                    Probar entrada (stagger 40 ms)
+                  </button>
+                  <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer">
+                    <input type="checkbox" id="reduceMotionToggle" />
+                    Simular movimiento reducido
+                  </label>
+                </div>
+                <div class="demo-box-row">
+                  <div class="demo-box" id="dBox1">1. Banda de logos</div>
+                  <div class="demo-box d2" id="dBox2">2. Título Grupo1A</div>
+                  <div class="demo-box d3" id="dBox3">3. Ficha Viva1A</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">Estándar de calidad y accesibilidad</div>
+              <ul class="principle-list">
+                <li class="principle-row">
+                  <strong>Foco y teclado</strong>
+                  <span>Skip link al contenido, anillo <span class="mono">--ring</span> de 2 px con <span class="mono">:focus-visible</span>, Enter en filas de tabla, focus trap en Radix.</span>
+                </li>
+                <li class="principle-row">
+                  <strong>Lectores de pantalla</strong>
+                  <span>Tabla semántica con <span class="mono">scope="col"</span>, <span class="mono">aria-live="polite"</span> para conteos, <span class="mono">alt</span> en los 5 logos y <span class="mono">translate="no"</span> en códigos.</span>
+                </li>
+                <li class="principle-row">
+                  <strong>Táctil y móvil (360 px)</strong>
+                  <span>Área mínima 44×44 px, <span class="mono">touch-action: manipulation</span>, <span class="mono">overscroll-behavior: contain</span> en overlays y cero scroll horizontal de página.</span>
+                </li>
+                <li class="principle-row">
+                  <strong>Higiene de CSS</strong>
+                  <span>Sin <span class="mono">transition: all</span>, sin <span class="mono">scale(0)</span>, sin <span class="mono">ease-in</span>, sin <span class="mono">space-y-*</span> y respetando siempre <span class="mono">prefers-reduced-motion</span>.</span>
+                </li>
+              </ul>
+              <div class="decision-note">
+                <strong>Feel-check en T4.6:</strong> revisar la entrada de inicio y la apertura
+                del <span class="mono">Sheet</span>/<span class="mono">Drawer</span> en DevTools
+                (0.25×) y probar interacción táctil real en 360 px.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 10: ROADMAP FASE 4 -->
+        <section class="slide" aria-label="Diapositiva 10: Plan de ejecución Fase 4">
+          <header class="slide-header">
+            <div class="slide-header-copy">
+              <span class="slide-section-label">Siguientes pasos</span>
+              <h2>Plan de ejecución de la Fase 4 en dos entregas</h2>
+            </div>
+            <span class="slide-folio">10 / 10</span>
+          </header>
+          <div class="slide-body stagger-1">
+            <div class="roadmap-grid" style="flex: 0 0 auto">
+              <div class="phase-card next">
+                <div class="panel-title">Entrega A — Base y navegación (T4.1–T4.3)</div>
+                <ul class="task-list">
+                  <li class="task-item">
+                    <span class="task-code">T4.1</span>
+                    <span>Tokens finales en <span class="mono">index.css</span>, 20 componentes shadcn/ui, <span class="mono">LogoEmpresa</span>, <span class="mono">BandaLogos</span>, <span class="mono">AppShell</span> y <strong>galería temporal en <span class="mono">App.tsx</span></strong>.</span>
+                  </li>
+                  <li class="task-item">
+                    <span class="task-code">T4.2</span>
+                    <span>Instalar <strong>react-router-dom v7</strong>, cliente API tipado y construir vista de inicio <span class="mono">/</span> conectada a <span class="mono">/api/empresas</span>.</span>
+                  </li>
+                  <li class="task-item">
+                    <span class="task-code">T4.3</span>
+                    <span>Construir <span class="mono">/empresa/viva1a</span> con catálogo dinámico de hojas, versión vigente, historial reciente y disparador <span class="mono">Cargar Excel</span>.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="phase-card later">
+                <div class="panel-title">Entrega B — Visor, historial y QA (T4.4–T4.7)</div>
+                <ul class="task-list">
+                  <li class="task-item">
+                    <span class="task-code">T4.4</span>
+                    <span>Visor <span class="mono">/empresa/:slug/hoja/:hoja</span>: TanStack Table, búsqueda con debounce 250 ms, facetas, chips, URL sync, barra ámbar y <span class="mono">Sheet</span>/<span class="mono">Drawer</span> de detalle.</span>
+                  </li>
+                  <li class="task-item">
+                    <span class="task-code">T4.5</span>
+                    <span>Vista <span class="mono">/empresa/:slug/historial</span> con filtro por estado, trazabilidad de reemplazo y tarjetas en móvil.</span>
+                  </li>
+                  <li class="task-item">
+                    <span class="task-code">T4.6–7</span>
+                    <span>Capturas Playwright (360, 768, 1440 px), auditoría <span class="mono">web-design-guidelines</span>, pruebas Vitest/Testing Library y E2E completos.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="panel" style="margin-top: 14px; padding: 14px 18px">
+              <div class="panel-title" style="font-size: 14px">Criterios de aceptación de la Fase 4</div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; font-size: 12.5px; color: var(--muted-foreground)">
+                <span>Flujo de consulta completo en escritorio y móvil sin scroll horizontal de página.</span>
+                <span>Catálogo de hojas obtenido de la API; cada hoja abre en su versión más reciente.</span>
+                <span>Cambiar versión conserva la hoja y los filtros compatibles quedan en la URL.</span>
+              </div>
+            </div>
+
+            <div class="closing-bar" style="margin-top: auto">
+              <span>Siguiente paso tras aprobar este deck: iniciar <strong>T4.1</strong> con los 20 componentes shadcn/ui y la galería temporal en <span class="mono">App.tsx</span>.</span>
+              <span class="mono" style="white-space: nowrap">Listo para revisar</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Navegación -->
+    <nav class="nav-controls" aria-label="Controles de diapositivas">
+      <button type="button" class="nav-btn" id="prevBtn" aria-label="Diapositiva anterior">Anterior</button>
+      <div class="nav-dots" id="navDots" aria-label="Ir a diapositiva"></div>
+      <span class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">10</span></span>
+      <button type="button" class="nav-btn" id="nextBtn" aria-label="Siguiente diapositiva">Siguiente</button>
+    </nav>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const total = slides.length;
+      const currentEl = document.getElementById("currentSlide");
+      const totalEl = document.getElementById("totalSlides");
+      const progressFill = document.getElementById("progressFill");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const dotsContainer = document.getElementById("navDots");
+
+      let current = 0;
+      totalEl.textContent = String(total);
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "nav-dot";
+        dot.setAttribute("aria-label", `Ir a la diapositiva ${idx + 1}`);
+        dot.addEventListener("click", () => goTo(idx));
+        dotsContainer.appendChild(dot);
+      });
+      const dots = Array.from(dotsContainer.querySelectorAll(".nav-dot"));
+
+      let chartRendered = false;
+
+      function goTo(index) {
+        const clamped = Math.max(0, Math.min(total - 1, index));
+        current = clamped;
+        slides.forEach((s, i) => {
+          s.classList.toggle("active", i === clamped);
+        });
+        dots.forEach((d, i) => {
+          d.classList.toggle("active", i === clamped);
+        });
+        currentEl.textContent = String(clamped + 1);
+        progressFill.style.transform = `scaleX(${(clamped + 1) / total})`;
+        prevBtn.disabled = clamped === 0;
+        nextBtn.disabled = clamped === total - 1;
+
+        if (clamped === 4 && !chartRendered) {
+          renderVersionesChart();
+        }
+      }
+
+      prevBtn.addEventListener("click", () => goTo(current - 1));
+      nextBtn.addEventListener("click", () => goTo(current + 1));
+
+      document.addEventListener("keydown", (e) => {
+        const target = e.target;
+        if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          goTo(total - 1);
+        }
+      });
+
+      // Slide 7: Interacción con tabla y Sheet lateral simulado
+      const sampleRows = [
+        {
+          seccion: "REGIONAL COSTA",
+          sucursal: "11010202 / SL - Calle 30",
+          proyecto: "1106003 / Contrato Mutual Especialidades",
+          area: "110201 / Pgp-Subsidiado",
+          pct: "100 %",
+          meta: "Fila Excel 13 / C-000019"
+        },
+        {
+          seccion: "REGIONAL COSTA",
+          sucursal: "11010204 / Ejemplo sede (demo)",
+          proyecto: "1106003 / Contrato de demostración",
+          area: "110202 / Pgp-Contributivo",
+          pct: "65 %",
+          meta: "Fila de ejemplo visual"
+        },
+        {
+          seccion: "REGIONAL COSTA",
+          sucursal: "11010204 / Ejemplo sede (demo)",
+          proyecto: "1106009 / Contrato de demostración",
+          area: "110203 / Evento",
+          pct: "35 %",
+          meta: "Fila de ejemplo visual"
+        }
+      ];
+
+      const detailSheet = document.getElementById("detailSheet");
+      const toggleSheetBtn = document.getElementById("toggleSheetBtn");
+      const closeSheetBtn = document.getElementById("closeSheetBtn");
+      const dataRows = Array.from(document.querySelectorAll(".data-row"));
+
+      function selectRow(idx, openSheet) {
+        const row = sampleRows[idx];
+        if (!row) return;
+        dataRows.forEach((tr, i) => tr.classList.toggle("active-row", i === idx));
+        document.getElementById("dsSeccion").textContent = row.seccion;
+        document.getElementById("dsSucursal").textContent = row.sucursal;
+        document.getElementById("dsProyecto").textContent = row.proyecto;
+        document.getElementById("dsArea").textContent = row.area;
+        document.getElementById("dsPct").textContent = row.pct;
+        document.getElementById("dsMeta").textContent = row.meta;
+        if (openSheet) detailSheet.classList.add("open");
+      }
+
+      dataRows.forEach((tr) => {
+        const idx = Number(tr.dataset.rowIdx || "0");
+        tr.addEventListener("click", () => selectRow(idx, true));
+        tr.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectRow(idx, true);
+          }
+        });
+      });
+
+      toggleSheetBtn.addEventListener("click", () => detailSheet.classList.toggle("open"));
+      closeSheetBtn.addEventListener("click", () => detailSheet.classList.remove("open"));
+
+      // Slide 9: Demo de movimiento
+      const replayMotionBtn = document.getElementById("replayMotionBtn");
+      const reduceMotionToggle = document.getElementById("reduceMotionToggle");
+      const demoBoxes = [
+        document.getElementById("dBox1"),
+        document.getElementById("dBox2"),
+        document.getElementById("dBox3")
+      ];
+
+      reduceMotionToggle.addEventListener("change", () => {
+        document.body.classList.toggle("motion-reduced", reduceMotionToggle.checked);
+      });
+
+      replayMotionBtn.addEventListener("click", () => {
+        demoBoxes.forEach((b) => b.classList.remove("run"));
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            demoBoxes.forEach((b) => b.classList.add("run"));
+          });
+        });
+      });
+
+      // Slide 5: Chart.js con conteos reales de docs/04-ingesta-excel.md
+      function renderVersionesChart() {
+        const canvas = document.getElementById("versionesChart");
+        const fallback = document.getElementById("chartFallback");
+        if (typeof window.Chart !== "function") {
+          canvas.style.display = "none";
+          fallback.style.display = "flex";
+          chartRendered = true;
+          return;
+        }
+        const labels = [
+          "V632025", "V642025", "V662025", "V672025", "V682025",
+          "V692025", "V702025", "V712025", "V722025", "V732025",
+          "V742025", "V752025", "V782026", "V802026", "V832026",
+          "V842026", "V852026", "V862026", "V872026"
+        ];
+        new window.Chart(canvas, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Cuentas Médicas",
+                data: [318,318,318,318,318,318,318,318,318,318,318,318,331,383,389,389,389,389,389],
+                backgroundColor: "#0B5563"
+              },
+              {
+                label: "Regionales",
+                data: [134,134,133,133,133,128,129,129,130,130,130,130,131,132,134,134,134,139,139],
+                backgroundColor: "#4E6670"
+              },
+              {
+                label: "Proceso Especiales",
+                data: [41,53,50,55,55,55,55,56,56,63,63,69,86,133,136,137,137,137,138],
+                backgroundColor: "#C97A12"
+              },
+              {
+                label: "Proyectos Marcha",
+                data: [3,3,4,3,3,3,3,3,3,2,2,2,2,2,8,8,8,3,3],
+                backgroundColor: "#1C7C54"
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280 },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                mode: "index",
+                intersect: false,
+                backgroundColor: "#0D2430",
+                titleFont: { family: "Reddit Mono" },
+                bodyFont: { family: "Commissioner" }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: {
+                  color: "#4E6670",
+                  font: { family: "Reddit Mono", size: 10 },
+                  maxRotation: 45,
+                  minRotation: 45
+                }
+              },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+                grid: { color: "#CFDDDC" },
+                ticks: {
+                  color: "#4E6670",
+                  font: { family: "Reddit Mono", size: 11 }
+                }
+              }
+            }
+          }
+        });
+        chartRendered = true;
+      }
+
+      goTo(0);
+    </script>
+  </body>
+</html>

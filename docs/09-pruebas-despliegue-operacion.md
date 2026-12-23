@@ -98,7 +98,7 @@
 2. **Cambio de versión**: en Regionales cambiar a V632025; total 134; hoja se mantiene.
 3. **Filtros y búsqueda**: en Cuentas Médicas filtrar por asegurador y buscar texto sin tilde; verificar chips y fila de resultados; limpiar filtros restaura total.
 4. **Detalle de fila**: clic en fila abre panel con observaciones y `filaExcel`.
-5. **URL profunda**: recargar URL con versión y filtros restaura mismo estado.
+5. **URL profunda**: recargar URL con `hoja`, versión y filtros restaura mismo estado.
 6. **Historial**: muestra carga reemplazada con referencia a la nueva carga.
 7. **Carga completa (modo log)**: botón `Cargar Excel`; cédula de ejemplo; código obtenido en entorno de prueba; subir `valido-minimo.xlsx`; previsualización; confirmar; ver ID de carga y fila en historial; abrir hoja nueva.
 8. **Reemplazo**: cargar versión existente con archivo distinto; aparece aviso de reemplazo; confirmar en `AlertDialog`; historial muestra anterior `Reemplazada` y nueva `Vigente`; visor muestra datos nuevos.

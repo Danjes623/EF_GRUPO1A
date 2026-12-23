@@ -37,8 +37,8 @@ Aplicativo web para consultar la estructura financiera del Grupo1A. Carga archiv
 | Hoja `Hoja1` | Se omite siempre, aunque esté visible en V752025. Se registra como hoja omitida. |
 | Filas | No se omite ninguna fila. Todas las filas posteriores al encabezado se conservan en `filas_excel`. |
 | Clasificación | El selector muestra solo 4 hojas: `EF - REGIONALES`, `EF - PROCESO ESPECIALES`, `EF - PROYECTOS MARCHA`, `EF - CUENTAS MEDICAS`. |
-| Navegación | Empresa -> tarjetas de hojas -> visor de hoja con versión más reciente -> filtro de versión. |
-| Logos | Placeholders de 5 monogramas hasta recibir logos oficiales. |
+| Navegación | 2 rutas: `/` selector de empresas y `/empresa/:slugEmpresa` con selector de hojas, visor e historial en panel. Hoja seleccionada en query `hoja`. |
+| Logos | Inicio usa logo placeholder `G1` de la aplicación hasta recibir logo oficial. Los 5 monogramas de empresas quedan para futuras vistas. |
 | Exportación | Fuera de alcance en esta versión. |
 | Fechas | Fecha de carga en hora de Bogotá. Almacenamiento interno en UTC. |
 

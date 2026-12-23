@@ -10,6 +10,7 @@ import "@fontsource/reddit-mono/400.css";
 import "@fontsource/reddit-mono/500.css";
 import "./index.css";
 import App from "./App.tsx";
+import { Toaster } from "@/components/ui/sonner";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -24,6 +25,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <App />
+      <Toaster position="bottom-right" richColors />
     </QueryClientProvider>
   </StrictMode>
 );
