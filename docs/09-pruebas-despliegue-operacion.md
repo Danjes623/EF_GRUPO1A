@@ -6,7 +6,7 @@
 |---|---|---|
 | Unitarias | Vitest | Utilidades compartidas, normalización, versión, porcentajes, OTP, formateo. |
 | Integración API | Vitest + Fastify inject + SQLite temporal | Parser, carga, reemplazo, consultas, filtros, OTP, auditoría. |
-| Componentes web | Vitest + Testing Library | Bandeja de logos, tarjetas de hojas, filtros, tabla, modal de carga. |
+| Componentes web | Vitest + Testing Library | Inicio, empresa, visor de hoja, filtros e historial. |
 | E2E | Playwright | Flujos completos de consulta y carga en Chromium y viewport móvil. |
 | Accesibilidad | Playwright + axe-core / revisión manual | Contraste, foco, teclado, etiquetas. |
 | Rendimiento | Prueba de carga HTTP simple | Consultas y paginación con dataset completo. |
@@ -94,18 +94,20 @@
 
 ## 6. Pruebas E2E (Playwright)
 
-1. **Consulta básica**: inicio muestra título y 5 logos; clic en Viva1A; 4 tarjetas de hojas; abrir Regionales; versión V872026; total 139; tabla visible.
+1. **Consulta básica**: inicio muestra título y botones flotantes; Viva1A despliega su resumen; abrir Regionales; cambiar a V632025; aplicar filtro `% mínimo`; abrir detalle y verificar versión.
 2. **Cambio de versión**: en Regionales cambiar a V632025; total 134; hoja se mantiene.
-3. **Filtros y búsqueda**: en Cuentas Médicas filtrar por asegurador y buscar texto sin tilde; verificar chips y fila de resultados; limpiar filtros restaura total.
-4. **Detalle de fila**: clic en fila abre panel con observaciones y `filaExcel`.
-5. **URL profunda**: recargar URL con `hoja`, versión y filtros restaura mismo estado.
-6. **Historial**: muestra carga reemplazada con referencia a la nueva carga.
-7. **Carga completa (modo log)**: botón `Cargar Excel`; cédula de ejemplo; código obtenido en entorno de prueba; subir `valido-minimo.xlsx`; previsualización; confirmar; ver ID de carga y fila en historial; abrir hoja nueva.
-8. **Reemplazo**: cargar versión existente con archivo distinto; aparece aviso de reemplazo; confirmar en `AlertDialog`; historial muestra anterior `Reemplazada` y nueva `Vigente`; visor muestra datos nuevos.
-9. **Código incorrecto**: ingresar código incorrecto; mensaje junto al campo; corregir y continuar.
-10. **Archivo inválido**: subir `.xls` o nombre sin versión; mensaje claro; permite seleccionar otro archivo sin pedir nuevo OTP.
-11. **Móvil 390 x 844**: inicio, empresa, hoja, drawer de filtros y drawer de detalle sin scroll horizontal de página.
-12. **Reduced motion**: con `prefers-reduced-motion: reduce` no hay animaciones de entrada.
+3. **Filtros y búsqueda**: buscar texto sin tilde en Cuentas Médicas; verificar URL y fila; limpiar búsqueda o filtros restaura la tabla. Con búsqueda inexistente se muestra `No hay registros con estos filtros`.
+4. **Detalle de fila**: clic o Enter en fila abre panel con `filaExcel` y trazabilidad.
+5. **Navegación de hojas**: `Volver a hojas` limpia `hoja` y conserva la versión; `Cargar Excel` se muestra deshabilitado con `Próximamente`.
+6. **URL profunda**: recargar URL con `hoja`, versión y filtros restaura el mismo estado.
+7. **Estados simulados con mock**: versión sin hoja muestra mensaje y botón `Ver versión`; historial con carga reemplazada muestra relaciones y filtro `Reemplazadas`.
+8. **Carga completa (modo log)**: botón `Cargar Excel` habilitado cuando exista la Fase 5; cédula de ejemplo; código obtenido en entorno de prueba; subir `valido-minimo.xlsx`; previsualización; confirmar; ver ID de carga y fila en historial; abrir hoja nueva.
+9. **Reemplazo**: cargar versión existente con archivo distinto; aparece aviso de reemplazo; confirmar en `AlertDialog`; historial muestra anterior `Reemplazada` y nueva `Actual`; visor muestra datos nuevos.
+10. **Código incorrecto**: ingresar código incorrecto; mensaje junto al campo; corregir y continuar.
+11. **Archivo inválido**: subir `.xls` o nombre sin versión; mensaje claro; permite seleccionar otro archivo sin pedir nuevo OTP.
+12. **Móvil 360 x 800**: inicio, empresa, hoja, drawer de filtros y drawer de detalle sin scroll horizontal de página; objetivos táctiles de 44 px.
+13. **Accesibilidad visual**: sin errores de consola, contraste AA, foco visible y restauración de foco tras cerrar paneles.
+14. **Reduced motion**: con `prefers-reduced-motion: reduce` la entrada usa solo opacidad y sin transformación.
 
 ## 7. Pruebas de accesibilidad
 
@@ -115,7 +117,7 @@
 - Foco visible en todos los controles.
 - Contraste AA en tokens de texto y botones.
 - Región `aria-live` anuncia conteo de resultados al filtrar.
-- Logos no interactivos con `alt` correcto.
+- Logo placeholder de aplicación no interactivo y sin foco; sin logos de empresa en inicio.
 - Tabla con encabezados semánticos.
 
 ## 8. Criterios de rendimiento

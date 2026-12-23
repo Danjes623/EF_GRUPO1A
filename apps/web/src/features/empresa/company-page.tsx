@@ -1,17 +1,11 @@
 import { useCallback, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import {
-  AlertTriangle,
-  FileSpreadsheet,
-  History,
-  Lock,
-  RefreshCw
-} from "lucide-react";
-import { toast } from "sonner";
+import { TituloEmpresa } from "@/components/identidad/titulo-empresa";
 import { AppShell } from "@/components/layout/app-shell";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { Icono } from "@/components/ui/icono";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -73,22 +67,22 @@ function leerFiltros(params: URLSearchParams): FiltrosUrl {
 
 function BadgeEstadoHistorial({ estado }: { estado: string }) {
   return (
-    <Badge variant={estado === "vigente" ? "default" : "secondary"}>
-      {estado === "vigente" ? "Vigente" : "Reemplazada"}
+    <Badge variant={estado === "vigente" ? "success" : "warning"}>
+      {estado === "vigente" ? "Actual" : "Reemplazada"}
     </Badge>
   );
 }
 
 function ResumenEmpresaCard({ resumen }: { resumen: EmpresaResumenDetalle }) {
   const items: Array<[string, string | number]> = [
-    ["Versión vigente", resumen.versionVigente ?? "Sin cargas"],
+    ["Versión actual", resumen.versionVigente ?? "Sin cargas"],
     ["Total versiones", resumen.totalVersiones],
-    ["Hojas activas", resumen.hojas],
-    ["Registros vigentes", resumen.totalRegistrosVersionVigente]
+    ["Hojas en versión actual", resumen.hojas],
+    ["Registros en versión actual", resumen.totalRegistrosVersionVigente]
   ];
 
   return (
-    <Card className="border-primary/50">
+    <Card className="border-border border-l-2 border-l-primary">
       <CardContent className="flex flex-col gap-3 p-4">
         <dl className="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map(([etiqueta, valor]) => (
@@ -133,7 +127,7 @@ function SelectorHojas({
     <section className="flex flex-col gap-3" aria-labelledby="titulo-hojas">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div className="flex flex-col gap-0.5">
-          <h2 id="titulo-hojas" className="text-2xl font-semibold text-foreground">
+          <h2 id="titulo-hojas" className="font-display text-2xl font-semibold text-foreground">
             Hojas de la estructura
           </h2>
           <p className="text-sm text-muted-foreground">
@@ -141,8 +135,8 @@ function SelectorHojas({
           </p>
         </div>
         {versionVigente && (
-          <Badge variant="secondary" className="font-mono tabular-ledger" translate="no">
-            Vigente {versionVigente}
+          <Badge variant="success" className="font-mono tabular-ledger" translate="no">
+            Versión actual {versionVigente}
           </Badge>
         )}
       </div>
@@ -160,26 +154,32 @@ function SelectorHojas({
               className={cn(
                 "flex flex-col gap-2 rounded-md border p-4 text-left transition-colors duration-120 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 activa
-                  ? "border-primary bg-secondary"
-                  : "border-border bg-card hover:bg-muted"
+                  ? "border-success bg-secondary"
+                  : "border-border bg-card hover:border-primary/40 hover:bg-muted/60"
               )}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs text-muted-foreground tabular-ledger">
                   {String(hoja.orden).padStart(2, "0")}
                 </span>
-                {activa && <Badge>Seleccionada</Badge>}
+                {activa && <Badge variant="success">Hoja abierta</Badge>}
               </div>
               <span className="font-display text-base font-semibold text-foreground">
                 {hoja.etiqueta}
               </span>
               <span className="text-xs text-muted-foreground">
                 {sinDatos
-                  ? `Sin datos en ${versionVigente ?? "la versión vigente"}`
+                  ? `Sin datos en ${versionVigente ?? "la versión actual"}`
                   : `${hoja.registrosVersionVigente} registros`}
               </span>
-              <span className="font-mono text-xs text-muted-foreground tabular-ledger" translate="no">
-                {hoja.ultimaVersion ?? "Sin versión"}
+              <span className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs text-muted-foreground tabular-ledger" translate="no">
+                  {hoja.ultimaVersion ?? "Sin versión"}
+                </span>
+                <span className="inline-flex items-center gap-0.5 text-xs font-medium text-primary">
+                  {activa ? "Ver tabla" : "Ver hoja"}
+                  <Icono nombre="chevron_right" className="text-[16px]" />
+                </span>
               </span>
             </button>
           );
@@ -202,7 +202,7 @@ function HistorialRecienteCard({
     <Card>
       <CardHeader className="flex flex-wrap flex-row items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <CardTitle className="text-lg">Historial reciente</CardTitle>
+          <CardTitle className="font-display text-lg font-semibold">Historial reciente</CardTitle>
           <CardDescription>Últimas cargas registradas para esta empresa.</CardDescription>
         </div>
         <Button type="button" variant="outline" size="sm" onClick={onVerTodo}>
@@ -302,10 +302,10 @@ function ContenidoEmpresa({
     <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[1.05fr_0.95fr]">
       <Card className="bg-muted/40">
         <CardContent className="flex flex-col items-start gap-3 p-6">
-          <span className="flex size-10 items-center justify-center rounded-md bg-secondary text-primary">
-            <FileSpreadsheet className="size-5" aria-hidden="true" />
+          <span className="flex size-10 items-center justify-center rounded-md bg-accent-container text-primary">
+            <Icono nombre="table_view" />
           </span>
-          <h2 className="font-display text-2xl font-bold text-foreground">
+          <h2 className="font-display text-2xl font-semibold text-foreground">
             Selecciona una hoja
           </h2>
           <p className="max-w-[55ch] text-sm text-muted-foreground">
@@ -426,30 +426,36 @@ export function CompanyPage() {
           </Breadcrumb>
         }
         encabezadoDerecha={
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 md:w-auto">
             <Button
               type="button"
               variant="outline"
+              className="flex-1 md:flex-none"
               onClick={abrirHistorial}
             >
-              <History data-icon="inline-start" aria-hidden="true" />
+              <Icono nombre="history" data-icon="inline-start" />
               Historial
             </Button>
             <Button
               type="button"
-              onClick={() =>
-                toast.info("La carga de Excel estará disponible en la Fase 5.")
-              }
+              variant="outline"
+              className="flex-1 md:flex-none"
+              disabled
+              title="La carga de Excel estará disponible próximamente."
+              aria-label="Cargar Excel, próximamente"
             >
-              <Lock data-icon="inline-start" aria-hidden="true" />
+              <Icono nombre="lock" data-icon="inline-start" />
               Cargar Excel
+              <Badge variant="warning" className="pointer-events-none ml-1">
+                Próximamente
+              </Badge>
             </Button>
           </div>
         }
       >
         {error && (
           <Alert variant="destructive">
-            <AlertTriangle className="size-4" aria-hidden="true" />
+            <Icono nombre="warning" />
             <AlertTitle>No se pudo cargar la información de la empresa</AlertTitle>
             <AlertDescription className="flex flex-col items-start gap-3">
               <span>{error instanceof Error ? error.message : "Error de conexión con la API."}</span>
@@ -462,7 +468,7 @@ export function CompanyPage() {
                     void hojasQuery.refetch();
                   }}
                 >
-                  <RefreshCw data-icon="inline-start" aria-hidden="true" />
+                  <Icono nombre="refresh" data-icon="inline-start" />
                   Reintentar
                 </Button>
                 <Button asChild variant="ghost">
@@ -475,7 +481,7 @@ export function CompanyPage() {
 
         {cargando && !error && (
           <div className="flex flex-col gap-4" role="status" aria-label="Cargando empresa">
-            <Skeleton className="h-9 w-56 bg-secondary" />
+            <Skeleton className="h-9 w-56 bg-muted" />
             <Skeleton className="h-28 w-full" />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {[0, 1, 2, 3].map((item) => (
@@ -488,10 +494,14 @@ export function CompanyPage() {
         {!cargando && !error && resumen && (
           <>
             <section className="flex flex-col gap-1">
-              <h1 className="font-display text-4xl leading-[1.1] font-bold tracking-tight text-foreground">
-                {resumen.empresa.nombre}
+              <h1 className="font-display text-[28px] leading-[34px] font-semibold tracking-[-0.3px] text-foreground md:text-4xl md:leading-[42px] md:tracking-[-0.5px]">
+                <TituloEmpresa
+                  nombre={resumen.empresa.nombre}
+                  slug={slugEmpresa}
+                  className="h-9 md:h-11"
+                />
               </h1>
-              <p className="text-base text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Estructura financiera por hoja y versión.
               </p>
             </section>

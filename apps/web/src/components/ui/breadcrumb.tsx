@@ -1,7 +1,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
-import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
+import { Icono } from "@/components/ui/icono"
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
   return (
@@ -81,12 +81,10 @@ function BreadcrumbSeparator({
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("[&>svg]:size-3.5", className)}
+      className={cn("[&_[data-icono]]:text-[16px]", className)}
       {...props}
     >
-      {children ?? (
-        <ChevronRightIcon />
-      )}
+      {children ?? <Icono nombre="chevron_right" />}
     </li>
   )
 }
@@ -101,13 +99,12 @@ function BreadcrumbEllipsis({
       role="presentation"
       aria-hidden="true"
       className={cn(
-        "flex size-5 items-center justify-center [&>svg]:size-4",
+        "flex size-5 items-center justify-center [&_[data-icono]]:text-[20px]",
         className
       )}
       {...props}
     >
-      <MoreHorizontalIcon
-      />
+      <Icono nombre="more_horiz" />
       <span className="sr-only">Más</span>
     </span>
   )

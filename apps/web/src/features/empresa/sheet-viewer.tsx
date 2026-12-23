@@ -1,17 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import {
-  AlertTriangle,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  ChevronsUpDown,
-  SlidersHorizontal,
-  X
-} from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Icono } from "@/components/ui/icono";
 import {
   Command,
   CommandEmpty,
@@ -32,7 +24,12 @@ import {
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput
+} from "@/components/ui/input-group";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   Select,
@@ -188,7 +185,11 @@ function FiltroCombo({
             <span className="truncate">
               {seleccionada ? `${seleccionada.codigo} · ${seleccionada.nombre}` : "Todos"}
             </span>
-            <ChevronsUpDown data-icon="inline-end" className="text-muted-foreground" aria-hidden="true" />
+            <Icono
+              nombre="unfold_more"
+              data-icon="inline-end"
+              className="text-muted-foreground"
+            />
           </Button>
         </PopoverTrigger>
         <PopoverContent className="w-[320px] p-0" align="start">
@@ -207,9 +208,9 @@ function FiltroCombo({
                     setAbierto(false);
                   }}
                 >
-                  <Check
-                    className={cn("size-4", !valor ? "opacity-100" : "opacity-0")}
-                    aria-hidden="true"
+                  <Icono
+                    nombre="check"
+                    className={cn(!valor ? "opacity-100" : "opacity-0")}
                   />
                   Todos
                 </CommandItem>
@@ -222,12 +223,9 @@ function FiltroCombo({
                       setAbierto(false);
                     }}
                   >
-                    <Check
-                      className={cn(
-                        "size-4",
-                        valor === opcion.codigo ? "opacity-100" : "opacity-0"
-                      )}
-                      aria-hidden="true"
+                    <Icono
+                      nombre="check"
+                      className={cn(valor === opcion.codigo ? "opacity-100" : "opacity-0")}
                     />
                     <span className="font-mono text-xs text-muted-foreground">
                       {opcion.codigo}
@@ -432,7 +430,7 @@ function ContenidoDetalle({ slug, id }: { slug: string; id: number }) {
     return (
       <div className="p-4">
         <Alert variant="destructive">
-          <AlertTriangle className="size-4" aria-hidden="true" />
+          <Icono nombre="warning" />
           <AlertTitle>No se pudo cargar el registro</AlertTitle>
           <AlertDescription>
             {query.error instanceof Error ? query.error.message : "Error de conexión con la API."}
@@ -539,7 +537,7 @@ function DetailPanel({
           <SheetHeader className="border-b border-border p-4">
             <SheetTitle>Detalle del registro</SheetTitle>
             <SheetDescription>
-              Información completa trazada al archivo Excel y la carga vigente.
+              Información completa trazada al archivo Excel y la carga actual.
             </SheetDescription>
           </SheetHeader>
           {id !== null && <ContenidoDetalle slug={slug} id={id} />}
@@ -554,7 +552,7 @@ function DetailPanel({
         <DrawerHeader className="border-b border-border">
           <DrawerTitle>Detalle del registro</DrawerTitle>
           <DrawerDescription>
-            Información completa trazada al archivo Excel y la carga vigente.
+            Información completa trazada al archivo Excel y la carga actual.
           </DrawerDescription>
         </DrawerHeader>
         {id !== null && <ContenidoDetalle slug={slug} id={id} />}
@@ -566,7 +564,7 @@ function DetailPanel({
 function SkeletonTabla() {
   return (
     <div className="flex flex-col gap-2 p-4" role="status" aria-label="Cargando registros">
-      <Skeleton className="h-9 w-full bg-secondary" />
+      <Skeleton className="h-9 w-full bg-muted" />
       <Skeleton className="h-10 w-full" />
       <Skeleton className="h-10 w-full" />
       <Skeleton className="h-10 w-11/12" />
@@ -607,8 +605,10 @@ export function SheetViewer({
 }) {
   const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
   const [registroId, setRegistroId] = useState<number | null>(null);
+  const [avisoFiltros, setAvisoFiltros] = useState<string | null>(null);
   const focoDetalle = useRef<HTMLElement | null>(null);
   const focoFiltros = useRef<HTMLElement | null>(null);
+  const ultimoAvisoFiltros = useRef<string | null>(null);
   const qUrl = filtros.q ?? "";
   const [qLocal, setQLocal] = useState(qUrl);
 
@@ -702,6 +702,84 @@ export function SheetViewer({
   const columnas = columnasParaHoja(hoja.slug);
   const filtrosActivos = filtrarFiltrosActivos(filtros);
 
+  useEffect(() => {
+    if (registrosQuery.isPending || registrosQuery.isFetching) return;
+    const actual = registrosQuery.data;
+    if (!actual) return;
+    const versionEsperada = filtros.version ?? versiones[0]?.version ?? actual.version;
+    if (actual.version !== versionEsperada) return;
+
+    const facetasActuales = actual.facetas;
+    const reglas: Array<{
+      clave: keyof FiltrosUrl;
+      etiqueta: string;
+      valores: string[];
+    }> = [
+      {
+        clave: "sucursal",
+        etiqueta: "Sucursal",
+        valores: facetasActuales.sucursales.map((opcion) => opcion.codigo)
+      },
+      {
+        clave: "proyecto",
+        etiqueta: "Proyecto",
+        valores: facetasActuales.proyectos.map((opcion) => opcion.codigo)
+      },
+      {
+        clave: "area",
+        etiqueta: "Área",
+        valores: facetasActuales.areas.map((opcion) => opcion.codigo)
+      },
+      {
+        clave: "centro",
+        etiqueta: "Centro",
+        valores: facetasActuales.centros.map((opcion) => opcion.codigo)
+      },
+      {
+        clave: "regional",
+        etiqueta: "Regional",
+        valores: facetasActuales.regionales.map((opcion) => opcion.nombre)
+      },
+      {
+        clave: "zonal",
+        etiqueta: "Zonal",
+        valores: facetasActuales.zonales.map((opcion) => opcion.nombre)
+      },
+      {
+        clave: "asegurador",
+        etiqueta: "Asegurador",
+        valores: facetasActuales.aseguradores.map((opcion) => opcion.nombre)
+      },
+      {
+        clave: "seccion",
+        etiqueta: "Sección",
+        valores: facetasActuales.secciones.map((opcion) => opcion.nombre)
+      }
+    ];
+
+    const invalidos = reglas.filter((regla) => {
+      const valor = filtros[regla.clave];
+      return valor !== undefined && !regla.valores.includes(valor);
+    });
+
+    if (invalidos.length === 0) return;
+
+    const firma = `${actual.version ?? "sin-version"}|${invalidos
+      .map((regla) => `${regla.clave}=${filtros[regla.clave] ?? ""}`)
+      .join(",")}`;
+    if (ultimoAvisoFiltros.current === firma) return;
+    ultimoAvisoFiltros.current = firma;
+
+    const cambios: CambiosUrl = { page: undefined };
+    for (const regla of invalidos) cambios[regla.clave] = undefined;
+    onCambiar(cambios, false);
+    setAvisoFiltros(
+      `Se limpiaron filtros que no existen en ${actual.version ?? "esta versión"}: ${invalidos
+        .map((regla) => regla.etiqueta)
+        .join(", ")}.`
+    );
+  }, [filtros, onCambiar, registrosQuery.data, registrosQuery.isFetching, registrosQuery.isPending, versiones]);
+
   const nombreFiltro = (clave: keyof FiltrosUrl, valor: string): string => {
     if (clave === "sucursal") {
       const item = facetas?.sucursales.find((opcion) => opcion.codigo === valor);
@@ -765,11 +843,23 @@ export function SheetViewer({
 
   return (
     <section className="flex flex-col gap-4" aria-label={`Visor de ${hoja.etiqueta}`}>
-      <div className="rounded-lg border border-border bg-card">
+      <div className="rounded-md border border-border bg-card">
         <div className="flex flex-col gap-4 p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-1">
-              <h2 className="font-display text-2xl font-bold text-foreground">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="-ml-2 self-start"
+                onClick={() =>
+                  onCambiar({ hoja: undefined, page: undefined }, false)
+                }
+              >
+                <Icono nombre="arrow_back" data-icon="inline-start" />
+                Volver a hojas
+              </Button>
+              <h2 className="font-display text-2xl font-semibold text-foreground">
                 {hoja.etiqueta}
               </h2>
               <p className="font-mono text-xs text-muted-foreground" translate="no">
@@ -805,9 +895,21 @@ export function SheetViewer({
                   </SelectContent>
                 </Select>
               </div>
-              <Badge variant="secondary" className="font-mono tabular-ledger">
+              <Badge variant="outline" className="font-mono tabular-ledger">
                 {paginacion?.total ?? 0} registros
               </Badge>
+              {registrosQuery.isFetching && !registrosQuery.isPending && (
+                <span
+                  aria-hidden="true"
+                  className="inline-flex items-center gap-1 text-xs text-muted-foreground"
+                >
+                  <Icono
+                    nombre="progress_activity"
+                    className="animate-spin text-[16px]"
+                  />
+                  Actualizando…
+                </span>
+              )}
             </div>
           </div>
 
@@ -815,7 +917,7 @@ export function SheetViewer({
             <FieldLabel htmlFor={`buscar-${hoja.slug}`}>Buscar en esta hoja</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
-                <SlidersHorizontal className="size-4 text-muted-foreground" aria-hidden="true" />
+                <Icono nombre="tune" className="text-muted-foreground" />
               </InputGroupAddon>
               <InputGroupInput
                 id={`buscar-${hoja.slug}`}
@@ -825,6 +927,21 @@ export function SheetViewer({
                 placeholder="Buscar sede, proyecto, código o texto…"
                 autoComplete="off"
               />
+              {qLocal.length > 0 && (
+                <InputGroupAddon align="inline-end">
+                  <InputGroupButton
+                    size="icon-sm"
+                    aria-label="Limpiar búsqueda"
+                    className="size-11 p-0 md:size-8"
+                    onClick={() => {
+                      setQLocal("");
+                      onCambiar({ q: undefined, page: undefined });
+                    }}
+                  >
+                    <Icono nombre="close" />
+                  </InputGroupButton>
+                </InputGroupAddon>
+              )}
             </InputGroup>
           </Field>
 
@@ -844,7 +961,7 @@ export function SheetViewer({
               variant="outline"
               onClick={(evento) => abrirFiltros(evento.currentTarget)}
             >
-              <SlidersHorizontal data-icon="inline-start" aria-hidden="true" />
+              <Icono nombre="tune" data-icon="inline-start" />
               Filtros
               {filtrosActivos.length > 0 && (
                 <Badge variant="secondary" className="ml-1">
@@ -864,8 +981,8 @@ export function SheetViewer({
               {filtrosActivos.map((filtro) => (
                 <Badge
                   key={filtro.clave}
-                  variant="secondary"
-                  className="h-auto min-h-11 gap-1 py-1 pr-1 md:h-5 md:min-h-0"
+                  variant="accent"
+                  className="h-auto min-h-11 gap-1 overflow-visible py-1 pr-1 md:h-5 md:min-h-0"
                 >
                   <span className="text-[11px] text-muted-foreground">
                     {etiquetaFiltro[filtro.clave] ?? filtro.clave}:
@@ -879,7 +996,7 @@ export function SheetViewer({
                     onClick={() => onCambiar({ [filtro.clave]: undefined, page: undefined })}
                     className="ml-1 inline-flex size-11 items-center justify-center rounded-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:size-4"
                   >
-                    <X className="size-3" aria-hidden="true" />
+                    <Icono nombre="close" />
                   </button>
                 </Badge>
               ))}
@@ -887,6 +1004,14 @@ export function SheetViewer({
                 Limpiar filtros
               </Button>
             </div>
+          )}
+          {avisoFiltros && (
+            <p
+              role="status"
+              className="rounded-md border border-warning/30 bg-warning-container px-3 py-2 text-sm text-on-warning-container"
+            >
+              {avisoFiltros}
+            </p>
           )}
           <p className="sr-only" role="status" aria-live="polite">
             {registrosQuery.isPending
@@ -905,7 +1030,7 @@ export function SheetViewer({
           {registrosQuery.isError && (
             <div className="p-4">
               <Alert variant="destructive">
-                <AlertTriangle className="size-4" aria-hidden="true" />
+                <Icono nombre="warning" />
                 <AlertTitle>No se pudieron cargar los registros</AlertTitle>
                 <AlertDescription className="flex flex-col items-start gap-3">
                   <span>
@@ -970,7 +1095,12 @@ export function SheetViewer({
 
           {!registrosQuery.isPending && !registrosQuery.isError && registros.length > 0 && (
             <>
-              <div className="max-h-[70vh] overflow-auto">
+              <div
+                className={cn(
+                  "max-h-[70vh] overflow-auto transition-opacity duration-120",
+                  registrosQuery.isFetching && "opacity-60"
+                )}
+              >
                 <Table
                   aria-label={`Tabla de ${hoja.etiqueta}`}
                   className="min-w-max"
@@ -1061,7 +1191,7 @@ export function SheetViewer({
                       })
                     }
                   >
-                    <ChevronLeft aria-hidden="true" />
+                    <Icono nombre="chevron_left" />
                   </Button>
                   <Button
                     type="button"
@@ -1075,7 +1205,7 @@ export function SheetViewer({
                       })
                     }
                   >
-                    <ChevronRight aria-hidden="true" />
+                    <Icono nombre="chevron_right" />
                   </Button>
                 </div>
               </div>
@@ -1133,10 +1263,10 @@ function FragmentoFila({
   return (
     <>
       {mostrarSeccion && registro.seccion && (
-        <TableRow className="bg-secondary hover:bg-secondary">
+        <TableRow className="bg-muted hover:bg-muted">
           <TableCell
             colSpan={columnas.length}
-            className="py-1.5 text-xs font-semibold text-secondary-foreground"
+            className="py-1.5 text-xs font-semibold text-foreground"
           >
             Sección: {registro.seccion}
           </TableCell>

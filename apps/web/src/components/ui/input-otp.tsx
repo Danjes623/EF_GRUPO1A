@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { OTPInput, OTPInputContext } from "input-otp"
-import { MinusIcon } from "lucide-react"
+import { Icono } from "@/components/ui/icono"
 
 function InputOTP({
   className,
@@ -73,12 +73,11 @@ function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-separator"
-      className="flex items-center [&_svg:not([class*='size-'])]:size-4"
+      className="flex items-center [&_[data-icono]]:text-[20px]"
       role="separator"
       {...props}
     >
-      <MinusIcon
-      />
+      <Icono nombre="remove" />
     </div>
   )
 }

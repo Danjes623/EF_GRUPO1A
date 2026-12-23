@@ -6,10 +6,10 @@ export function NoEncontradaPage() {
   return (
     <AppShell>
       <section className="flex flex-col gap-3">
-        <h1 className="text-4xl leading-[1.1] font-bold tracking-tight text-foreground md:text-5xl">
+        <h1 className="font-display text-[28px] leading-[34px] font-semibold tracking-[-0.3px] text-foreground md:text-4xl md:leading-[42px] md:tracking-[-0.5px]">
           Página no encontrada
         </h1>
-        <p className="max-w-[60ch] text-base text-muted-foreground">
+        <p className="max-w-[60ch] text-sm text-muted-foreground">
           La dirección solicitada no existe en la aplicación.
         </p>
       </section>

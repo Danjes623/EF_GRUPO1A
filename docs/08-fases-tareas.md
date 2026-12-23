@@ -24,7 +24,7 @@
 - [x] **T0.4 Crear `apps/web`**
   - Vite + React 19 + TypeScript.
   - Tailwind CSS v4 con tokens de `docs/06-ui-ux.md` en `src/index.css`.
-  - shadcn/ui inicializado con base Radix, iconos Lucide.
+  - shadcn/ui inicializado con base Radix, iconos Material Symbols Outlined.
   - Fuentes locales `@fontsource/commissioner`, `@fontsource/red-hat-display`, `@fontsource/reddit-mono`.
   - TanStack Query y TanStack Table.
   - Logos placeholder SVG de 5 empresas en `public/logos/`.
@@ -211,12 +211,12 @@
   - Revisión con `web-design-guidelines` y `ui-ux-pro-max` (`references/pro-rules.md`).
   - Contraste AA, teclado, foco, `aria-live` de resultados, reduced motion.
   - Sin errores de consola ni scroll horizontal de página.
-- [ ] **T4.7 Pruebas de componentes y E2E de consulta**
+- [x] **T4.7 Pruebas de componentes y E2E de consulta**
   - Vitest + Testing Library para componentes críticos.
   - E2E: inicio -> Viva1A -> Regionales -> versión anterior -> filtro -> detalle.
   - E2E: búsqueda sin tildes.
-  - E2E: hoja sin datos en versión inexistente (si aplica) y filtros sin resultados.
-  - E2E: historial muestra carga reemplazada.
+  - E2E: hoja sin datos en versión inexistente (simulada con mock) y filtros sin resultados.
+  - E2E: historial muestra carga reemplazada (simulada con mock).
 
 **Aceptación F4**
 - Flujo de consulta completo en escritorio y móvil.

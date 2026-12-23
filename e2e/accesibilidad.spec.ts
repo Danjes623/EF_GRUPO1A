@@ -156,6 +156,7 @@ test("objetivos táctiles, tabla fija y foco en móvil", async ({ page }, testIn
   await page.goto("/");
   await page.getByRole("button", { name: "Viva1A, ver información" }).click();
   await expect(page.getByRole("link", { name: "Explorar estructura" })).toBeVisible();
+  await page.waitForTimeout(250);
   expect(await objetivosMenoresA44(page)).toEqual([]);
 
   await page.goto("/empresa/viva1a?hoja=regionales");
@@ -260,11 +261,12 @@ test("teclado, contraste AA y movimiento reducido", async ({ page }, testInfo) =
     const estilo = getComputedStyle(document.activeElement as HTMLElement);
     return {
       texto: document.activeElement?.textContent ?? "",
+      ariaLabel: document.activeElement?.getAttribute("aria-label") ?? "",
       outline: estilo.outlineStyle,
       ancho: estilo.outlineWidth
     };
   });
-  expect(focoViva.texto).toContain("Viva1A");
+  expect(focoViva.ariaLabel).toContain("Viva1A");
   expect(focoViva.outline).toBe("solid");
   expect(focoViva.ancho).toBe("2px");
   await page.keyboard.press("Enter");

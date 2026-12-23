@@ -17,68 +17,88 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-text: var(--accent-text);
+  --color-accent-container: var(--accent-container);
+  --color-on-accent-container: var(--on-accent-container);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
   --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-container: var(--success-container);
+  --color-on-success-container: var(--on-success-container);
   --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: "Commissioner", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Red Hat Display", "Commissioner", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Reddit Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   --text-xs: 12px;
   --text-xs--line-height: 16px;
-  --text-sm: 14px;
-  --text-sm--line-height: 20px;
-  --text-base: 16px;
-  --text-base--line-height: 24px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
   --text-lg: 18px;
-  --text-lg--line-height: 28px;
-  --text-2xl: 24px;
-  --text-2xl--line-height: 32px;
+  --text-lg--line-height: 24px;
+  --text-2xl: 22px;
+  --text-2xl--line-height: 28px;
   --text-4xl: 36px;
-  --text-4xl--line-height: 40px;
-  --text-5xl: 48px;
-  --text-5xl--line-height: 52px;
+  --text-4xl--line-height: 42px;
+  --text-5xl: 36px;
+  --text-5xl--line-height: 42px;
 
   --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
-  --radius-xl: 14px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
 }
 
 :root {
-  --background: #f3f6f5;
-  --foreground: #0d2430;
+  --background: #f6f9ff;
+  --foreground: #181c20;
   --card: #ffffff;
-  --card-foreground: #0d2430;
+  --card-foreground: #181c20;
   --popover: #ffffff;
-  --popover-foreground: #0d2430;
-  --primary: #0b5563;
-  --primary-foreground: #f7fbfb;
-  --primary-hover: #08424e;
-  --secondary: #e3eceb;
-  --secondary-foreground: #17323d;
-  --muted: #e9f0ef;
-  --muted-foreground: #4e6670;
-  --accent: #c97a12;
-  --accent-foreground: #1b1203;
-  --accent-text: #8a5306;
-  --destructive: #b42318;
+  --popover-foreground: #181c20;
+  --primary: #00628f;
+  --primary-foreground: #ffffff;
+  --primary-hover: #004f73;
+  --secondary: #e2f5c4;
+  --secondary-foreground: #1f3700;
+  --muted: #f1f4f9;
+  --muted-foreground: #3f4850;
+  --accent: #2896d3;
+  --accent-foreground: #272727;
+  --accent-text: #00344e;
+  --accent-container: #e6f2ff;
+  --on-accent-container: #00344e;
+  --destructive: #ba1a1a;
   --destructive-foreground: #ffffff;
-  --success: #1c7c54;
-  --warning: #9a6700;
-  --border: #cfdddc;
-  --input: #b9cbca;
-  --ring: #0b5563;
-  --radius: 8px;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --success: #416900;
+  --success-foreground: #ffffff;
+  --success-container: #e2f5c4;
+  --on-success-container: #1f3700;
+  --warning: #805200;
+  --warning-foreground: #ffffff;
+  --warning-container: #ffecd1;
+  --on-warning-container: #462b00;
+  --border: #bfc7d1;
+  --input: #6f7881;
+  --ring: #00628f;
+  --radius: 6px;
 
-  /* Curvas y duraciones (Emil Kowalski / docs/06-ui-ux.md) */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Movimiento editorial (docs/diseno/estructura_financiera_grupo1a_sistema_editorial_contable.md) */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.3, 0, 1, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -99,6 +119,28 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes panel-flotante-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panel-flotante-salida {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
   }
 }
 
@@ -137,16 +179,47 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .icono-material {
+    font-family: "Material Symbols Outlined Variable";
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+  }
+
+  .animar-panel-flotante {
+    transform-origin: var(--radix-popover-content-transform-origin);
+  }
+
+  .animar-panel-flotante[data-state="open"] {
+    animation: panel-flotante-entrada 200ms var(--ease-out) both;
+  }
+
+  .animar-panel-flotante[data-state="closed"] {
+    animation: panel-flotante-salida 150ms var(--ease-in-out) both;
+  }
+
   .animar-identidad {
-    animation: entrada-identidad 320ms var(--ease-out) both;
+    animation: entrada-identidad 200ms var(--ease-out) both;
   }
 
   .animar-identidad-2 {
-    animation: entrada-identidad 320ms var(--ease-out) 40ms both;
+    animation: entrada-identidad 200ms var(--ease-out) 40ms both;
   }
 
   .animar-identidad-3 {
-    animation: entrada-identidad 320ms var(--ease-out) 80ms both;
+    animation: entrada-identidad 200ms var(--ease-out) 80ms both;
   }
 
   .capa-modal {
@@ -188,7 +261,9 @@
 
   .animar-identidad,
   .animar-identidad-2,
-  .animar-identidad-3 {
+  .animar-identidad-3,
+  .animar-panel-flotante[data-state="open"],
+  .animar-panel-flotante[data-state="closed"] {
     animation-name: entrada-opacidad !important;
     animation-duration: 180ms !important;
     animation-delay: 0ms !important;

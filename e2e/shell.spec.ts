@@ -74,10 +74,10 @@ test("muestra la vista de inicio con branding, botones flotantes y resumen expan
   const fondo = await page.evaluate(() =>
     getComputedStyle(document.body).getPropertyValue("--background").trim()
   );
-  expect(fondo.toUpperCase()).toBe("#F3F6F5");
+  expect(fondo.toUpperCase()).toBe("#F6F9FF");
 
   const fuente = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
-  expect(fuente).toContain("Commissioner");
+  expect(fuente).toContain("IBM Plex Sans");
 
   const sinScrollHorizontal = await page.evaluate(
     () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1

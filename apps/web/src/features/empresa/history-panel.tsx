@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, ChevronLeft, ChevronRight } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Icono } from "@/components/ui/icono";
 import {
   Drawer,
   DrawerContent,
@@ -44,8 +44,8 @@ type EstadoFiltro = "todas" | "vigente" | "reemplazada";
 
 function BadgeEstado({ estado }: { estado: string }) {
   return (
-    <Badge variant={estado === "vigente" ? "default" : "secondary"}>
-      {estado === "vigente" ? "Vigente" : "Reemplazada"}
+    <Badge variant={estado === "vigente" ? "success" : "warning"}>
+      {estado === "vigente" ? "Actual" : "Reemplazada"}
     </Badge>
   );
 }
@@ -91,7 +91,7 @@ function ContenidoHistorial({
   if (query.isPending) {
     return (
       <div className="flex flex-col gap-3 p-4" role="status" aria-label="Cargando historial">
-        <Skeleton className="h-9 w-full bg-secondary" />
+        <Skeleton className="h-9 w-full bg-muted" />
         <Skeleton className="h-10 w-full" />
         <Skeleton className="h-10 w-full" />
         <Skeleton className="h-10 w-4/5" />
@@ -103,7 +103,7 @@ function ContenidoHistorial({
     return (
       <div className="p-4">
         <Alert variant="destructive">
-          <AlertTriangle className="size-4" aria-hidden="true" />
+          <Icono nombre="warning" />
           <AlertTitle>No se pudo cargar el historial</AlertTitle>
           <AlertDescription className="flex flex-col items-start gap-3">
             <span>
@@ -134,7 +134,7 @@ function ContenidoHistorial({
             <SelectContent>
               <SelectGroup>
                 <SelectItem value="todas">Todas</SelectItem>
-                <SelectItem value="vigente">Vigentes</SelectItem>
+                <SelectItem value="vigente">Actuales</SelectItem>
                 <SelectItem value="reemplazada">Reemplazadas</SelectItem>
               </SelectGroup>
             </SelectContent>
@@ -245,7 +245,7 @@ function ContenidoHistorial({
                   disabled={paginacion.page <= 1}
                   onClick={() => setPage((valor) => Math.max(1, valor - 1))}
                 >
-                  <ChevronLeft aria-hidden="true" />
+                  <Icono nombre="chevron_left" />
                 </Button>
                 <Button
                   type="button"
@@ -255,7 +255,7 @@ function ContenidoHistorial({
                   disabled={paginacion.page >= paginacion.totalPaginas}
                   onClick={() => setPage((valor) => valor + 1)}
                 >
-                  <ChevronRight aria-hidden="true" />
+                  <Icono nombre="chevron_right" />
                 </Button>
               </div>
             </div>
@@ -294,7 +294,7 @@ export function HistoryPanel({
           <SheetHeader className="border-b border-border p-4">
             <SheetTitle>Historial de cargas - {empresaNombre}</SheetTitle>
             <SheetDescription>
-              Cargas vigentes y reemplazadas de la empresa. Cédula y correo se muestran
+              Cargas actuales y reemplazadas de la empresa. Cédula y correo se muestran
               enmascarados.
             </SheetDescription>
           </SheetHeader>
@@ -310,7 +310,7 @@ export function HistoryPanel({
         <DrawerHeader className="border-b border-border">
           <DrawerTitle>Historial de cargas - {empresaNombre}</DrawerTitle>
           <DrawerDescription>
-            Cargas vigentes y reemplazadas. Cédula y correo enmascarados.
+            Cargas actuales y reemplazadas. Cédula y correo enmascarados.
           </DrawerDescription>
         </DrawerHeader>
         <ContenidoHistorial slug={slug} estado={estado} onEstadoChange={setEstado} />

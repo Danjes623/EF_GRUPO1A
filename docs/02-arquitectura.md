@@ -19,7 +19,7 @@
 | Datos remotos | TanStack Query | Estados de carga, error y caché. |
 | Tablas | TanStack Table | Control de columnas, orden y paginación. |
 | Fuentes | `@fontsource/commissioner`, `@fontsource/red-hat-display`, `@fontsource/reddit-mono` | Fuentes locales sin CDN. |
-| Iconos | `lucide-react` | Iconos SVG consistentes. |
+| Iconos | `@fontsource-variable/material-symbols-outlined` | Iconografía única Material Symbols Outlined mediante `Icono`. |
 | Pruebas unitarias | Vitest | API, parser y utilidades. |
 | Pruebas E2E | Playwright | Flujos de consulta, OTP y carga. |
 | Calidad | ESLint + Prettier + `pnpm audit` | Consistencia y seguridad. |

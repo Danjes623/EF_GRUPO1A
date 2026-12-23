@@ -1,23 +1,26 @@
-import { useState } from "react";
+import { forwardRef, useState, type ComponentProps } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { AlertTriangle, Building2, Lock } from "lucide-react";
 import { toast } from "sonner";
+import { MarcaGrupo1a } from "@/components/identidad/marca-grupo1a";
 import { AppShell } from "@/components/layout/app-shell";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Icono } from "@/components/ui/icono";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
-  CardHeader,
-  CardTitle
+  CardHeader
 } from "@/components/ui/card";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger
+} from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 import { obtenerEmpresas, type Empresa, type ResumenEmpresa } from "./api";
 
 function formatearFechaBogota(fechaIso: string | null): string {
@@ -34,7 +37,7 @@ function formatearFechaBogota(fechaIso: string | null): string {
     .replace(/\./g, "");
 }
 
-function DatoResumen({
+function MetricaResumen({
   etiqueta,
   valor
 }: {
@@ -42,101 +45,111 @@ function DatoResumen({
   valor: string | number;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 text-sm">
-      <dt className="text-muted-foreground">{etiqueta}</dt>
-      <dd className="font-mono font-medium text-foreground tabular-ledger" translate="no">
+    <div className="flex flex-col-reverse gap-1">
+      <dt className="text-xs text-muted-foreground">{etiqueta}</dt>
+      <dd className="font-mono text-2xl font-semibold leading-none text-foreground tabular-ledger" translate="no">
         {valor}
       </dd>
     </div>
   );
 }
 
-function MarcaAplicativo() {
-  return (
-    <div
-      data-testid="marca-aplicativo"
-      aria-hidden="true"
-      className="flex size-14 shrink-0 items-center justify-center rounded-lg border-2 border-primary bg-primary font-display text-xl font-bold text-primary-foreground"
-    >
-      G1
-    </div>
-  );
-}
+const LOGO_VIVA_1A = "/logos/LogoViva1aIPS.png";
 
-function BotonEmpresa({
-  empresa,
-  expandida,
-  onToggle
-}: {
+interface BotonEmpresaProps
+  extends Omit<
+    ComponentProps<"button">,
+    "children" | "className" | "disabled" | "aria-label" | "type"
+  > {
   empresa: Empresa;
-  expandida: boolean;
-  onToggle: () => void;
-}) {
-  const activa = empresa.activa;
-
-  return (
-    <button
-      type="button"
-      disabled={!activa}
-      aria-expanded={activa ? expandida : undefined}
-      aria-controls={activa ? `panel-empresa-${empresa.slug}` : undefined}
-      aria-label={activa ? `${empresa.nombre}, ver información` : `${empresa.nombre}, próximamente`}
-      onClick={activa ? onToggle : undefined}
-      className={cn(
-        "inline-flex min-h-11 items-center gap-3 rounded-full border bg-card px-4 py-2.5 text-left transition-[border-color,background-color] duration-120 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        activa
-          ? "border-primary hover:border-primary-hover aria-expanded:bg-secondary"
-          : "cursor-not-allowed border-border bg-muted/60 text-muted-foreground"
-      )}
-    >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "flex size-8 shrink-0 items-center justify-center rounded-full",
-          activa ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
-        )}
-      >
-        <Building2 className="size-4" aria-hidden="true" />
-      </span>
-      <span className="flex flex-col gap-0.5">
-        <span className="font-display text-base leading-tight font-semibold" translate="no">
-          {empresa.nombre}
-        </span>
-        <span className="text-xs leading-tight text-muted-foreground">
-          {activa ? "Vigente · ver resumen" : "Próximamente"}
-        </span>
-      </span>
-      {activa && expandida && (
-        <Badge className="pointer-events-none ml-1 bg-accent/15 text-accent-text">
-          Abierta
-        </Badge>
-      )}
-    </button>
-  );
 }
+
+const BotonEmpresa = forwardRef<HTMLButtonElement, BotonEmpresaProps>(
+  ({ empresa, ...props }, ref) => {
+    if (empresa.activa) {
+      return (
+        <button
+          ref={ref}
+          type="button"
+          aria-label={`${empresa.nombre}, ver información`}
+          {...props}
+          className="flex h-full min-h-[76px] w-full items-center justify-center rounded-full border border-border bg-white px-4 py-3 transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.99] aria-expanded:scale-[1.02] aria-expanded:border-primary aria-expanded:shadow-[0_0_0_4px_var(--accent-container)]"
+        >
+          <img
+            data-testid="logo-viva"
+            src={LOGO_VIVA_1A}
+            alt=""
+            aria-hidden="true"
+            width={236}
+            height={62}
+            className="h-11 w-auto max-w-full object-contain md:h-12"
+          />
+        </button>
+      );
+    }
+
+    return (
+      <button
+        ref={ref}
+        type="button"
+        disabled
+        aria-label={`${empresa.nombre}, próximamente`}
+        {...props}
+        className="flex h-full min-h-[76px] w-full cursor-not-allowed items-center gap-3 rounded-full border border-border bg-muted px-4 py-3 text-left text-muted-foreground transition-[border-color,background-color] duration-120 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <span
+          aria-hidden="true"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-muted-foreground"
+        >
+          <Icono nombre="apartment" />
+        </span>
+
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span className="truncate text-sm font-semibold text-foreground" translate="no">
+            {empresa.nombre}
+          </span>
+          <span className="text-xs leading-tight text-muted-foreground">Próximamente</span>
+        </span>
+      </button>
+    );
+  }
+);
+
+BotonEmpresa.displayName = "BotonEmpresa";
 
 function TarjetaVivaActiva({ empresa }: { empresa: Empresa }) {
   const resumen: ResumenEmpresa | null = empresa.resumen;
   const sinCargas = !resumen || resumen.totalVersiones === 0;
 
   return (
-    <Card
-      id={`panel-empresa-${empresa.slug}`}
-      role="region"
-      aria-label={`Resumen de ${empresa.nombre}`}
-      className="rounded-[14px] border-primary"
-    >
-      <CardHeader className="gap-3">
+    <Card className="rounded-md border-0">
+      <CardHeader className="gap-0">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex flex-col gap-1">
-            <CardTitle className="font-display text-2xl font-bold" translate="no">
-              {empresa.nombre}
-            </CardTitle>
-            <CardDescription>
-              Estructura financiera disponible para consulta pública por hoja y versión.
-            </CardDescription>
+          {sinCargas ? (
+            <span />
+          ) : (
+            <div className="flex flex-col gap-1">
+              <span className="text-xs text-muted-foreground">Versión actual</span>
+              <span
+                className="font-mono text-xl font-semibold leading-none text-foreground tabular-ledger"
+                translate="no"
+              >
+                {resumen.versionVigente ?? "Sin cargas"}
+              </span>
+            </div>
+          )}
+          <div className="flex shrink-0 items-center gap-1">
+            <PopoverClose asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Cerrar resumen"
+              >
+                <Icono nombre="close" />
+              </Button>
+            </PopoverClose>
           </div>
-          <Badge className="bg-accent/15 text-accent-text">Vigente</Badge>
         </div>
       </CardHeader>
 
@@ -152,7 +165,7 @@ function TarjetaVivaActiva({ empresa }: { empresa: Empresa }) {
                   toast.info("La carga de Excel estará disponible en la Fase 5.")
                 }
               >
-                <Lock data-icon="inline-start" aria-hidden="true" />
+                <Icono nombre="lock" data-icon="inline-start" />
                 Cargar Excel
               </Button>
             </div>
@@ -160,11 +173,10 @@ function TarjetaVivaActiva({ empresa }: { empresa: Empresa }) {
         ) : (
           <>
             <Separator />
-            <dl className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-              <DatoResumen etiqueta="Versión vigente" valor={resumen.versionVigente ?? "Sin cargas"} />
-              <DatoResumen etiqueta="Total versiones" valor={resumen.totalVersiones} />
-              <DatoResumen etiqueta="Hojas activas" valor={resumen.totalHojas} />
-              <DatoResumen etiqueta="Registros vigentes" valor={resumen.totalRegistros} />
+            <dl className="grid grid-cols-3 gap-3">
+              <MetricaResumen etiqueta="Hojas" valor={resumen.totalHojas} />
+              <MetricaResumen etiqueta="Registros" valor={resumen.totalRegistros} />
+              <MetricaResumen etiqueta="Versiones" valor={resumen.totalVersiones} />
             </dl>
             <Separator />
             <p className="text-sm text-muted-foreground">
@@ -196,9 +208,9 @@ function ContenidoCargando() {
       aria-live="polite"
       aria-label="Cargando empresas"
     >
-      <div className="flex flex-wrap gap-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3 lg:gap-4">
         {[0, 1, 2, 3, 4].map((item) => (
-          <Skeleton key={item} className="h-14 w-44 rounded-full bg-secondary" />
+          <Skeleton key={item} className="h-[76px] w-full rounded-full bg-muted" />
         ))}
       </div>
     </div>
@@ -221,17 +233,17 @@ export function InicioPage() {
 
   return (
     <AppShell>
-      <section className="animar-identidad flex flex-col gap-4">
-        <div className="flex items-start gap-4">
-          <MarcaAplicativo />
+      <section className="animar-identidad flex flex-col gap-4 border-b border-border pb-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <MarcaGrupo1a />
           <div className="flex flex-col gap-2">
             <h1
-              className="text-4xl leading-[1.1] font-bold tracking-tight text-foreground md:text-5xl"
+              className="font-display text-[28px] leading-[34px] font-semibold tracking-[-0.3px] text-foreground md:text-4xl md:leading-[42px] md:tracking-[-0.5px]"
               translate="no"
             >
               Estructura Financiera Grupo1A
             </h1>
-            <p className="max-w-[70ch] text-base text-muted-foreground">
+            <p className="max-w-[70ch] text-sm text-muted-foreground">
               Consulta las hojas de estructura financiera por empresa y versión.
             </p>
           </div>
@@ -242,7 +254,7 @@ export function InicioPage() {
 
       {isError && (
         <Alert variant="destructive" className="animar-identidad-3">
-          <AlertTriangle className="size-4" aria-hidden="true" />
+          <Icono nombre="warning" />
           <AlertTitle>No se pudo cargar la información de empresas</AlertTitle>
           <AlertDescription className="flex flex-col items-start gap-3">
             <span>{error instanceof Error ? error.message : "Error de conexión con la API."}</span>
@@ -259,34 +271,47 @@ export function InicioPage() {
           aria-label="Empresas del Grupo1A"
         >
           <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-semibold text-foreground">Empresas</h2>
+            <h2 className="font-display text-2xl font-semibold text-foreground">Empresas</h2>
             {!empresaExpandida && activa && (
               <p className="text-sm text-muted-foreground">
-                Selecciona una empresa para desplegar su información y explorar la estructura.
+                Selecciona Viva1A para ver su resumen y explorar la estructura.
               </p>
             )}
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {ordenadas.map((empresa) => (
-              <BotonEmpresa
-                key={empresa.slug}
-                empresa={empresa}
-                expandida={empresaExpandida === empresa.slug}
-                onToggle={() =>
-                  setEmpresaExpandida((actual) =>
-                    actual === empresa.slug ? null : empresa.slug
-                  )
-                }
-              />
-            ))}
-          </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] items-stretch gap-3 lg:gap-4">
+            {ordenadas.map((empresa) => {
+              if (empresa.activa) {
+                return (
+                  <Popover
+                    key={empresa.slug}
+                    open={empresaExpandida === empresa.slug}
+                    onOpenChange={(abierto) =>
+                      setEmpresaExpandida(abierto ? empresa.slug : null)
+                    }
+                  >
+                    <PopoverTrigger asChild>
+                      <BotonEmpresa empresa={empresa} />
+                    </PopoverTrigger>
+                    <PopoverContent
+                      side="bottom"
+                      align="start"
+                      sideOffset={10}
+                      collisionPadding={16}
+                      aria-label={`Resumen de ${empresa.nombre}`}
+                      className="max-h-[min(70vh,560px)] w-[min(calc(100vw-2rem),420px)] overflow-y-auto p-0"
+                    >
+                      <TarjetaVivaActiva empresa={empresa} />
+                    </PopoverContent>
+                  </Popover>
+                );
+              }
 
-          {activa && empresaExpandida === activa.slug && (
-            <div className="animar-identidad-3">
-              <TarjetaVivaActiva empresa={activa} />
-            </div>
-          )}
+              return (
+                <BotonEmpresa key={empresa.slug} empresa={empresa} />
+              );
+            })}
+          </div>
         </section>
       )}
     </AppShell>

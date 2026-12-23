@@ -1,13 +1,13 @@
 # 06 - UI/UX
 
-> Referencia visual y especímenes de componentes: [diseno/fase4-deck.html](diseno/fase4-deck.html).
+> Sistema visual: [diseno/estructura_financiera_grupo1a_sistema_editorial_contable.md](diseno/estructura_financiera_grupo1a_sistema_editorial_contable.md). Especímenes previos: [diseno/fase4-deck.html](diseno/fase4-deck.html).
 
 ## 1. Dirección visual
 
-Concepto: **libro contable clínico**. La estructura financiera de un grupo de salud se presenta como un libro de cuentas ordenado: cifras monoespaciadas, líneas finas, secciones claras y jerarquía tipográfica fuerte. No es una plantilla SaaS de tarjetas iguales con degradados.
+Concepto: **Libro Contable Editorial — Grupo1A**. La estructura financiera se presenta como un libro mayor impreso: superficies de papel tonal, filetes de 1 px, jerarquía Newsreader + IBM Plex Sans y cifras tabulares en IBM Plex Mono. No usa plantillas SaaS, gradientes decorativos, glassmorphism ni sombras innecesarias.
 
-- **Inicio**: título `Estructura Financiera Grupo1A` con logo placeholder de la aplicación (`G1`) pendiente del logo oficial. Debajo, botones flotantes con icono para las empresas. Al seleccionar Viva1A se despliega su resumen y el enlace `Explorar estructura`.
-- **Viva1A**: las cuatro empresas próximas se muestran como botones flotantes deshabilitados con etiqueta `Próximamente`.
+- **Inicio**: título `Estructura Financiera Grupo1A` con marca `MarcaGrupo1a` usando el emblema PNG oficial sin wordmark `public/logos/EF-Grupo1A.png` (`375×360`, recortado al contenido y con fondo transparente; altura `64 px` móvil y `80 px` escritorio). Debajo, grilla completa de botones flotantes para las cinco empresas. Viva1A usa su logo oficial y abre un popover animado anclado al botón; las demás están deshabilitadas con `Próximamente`.
+- **Favicon**: `public/logos/favicon.png` (`192×192`, emblema sin texto centrado sobre fondo transparente).
 - **Empresa**: las hojas se presentan como fichas de índice de un libro: etiqueta, conteo, versión más reciente y una línea de porcentaje de participación. No son pestañas genéricas.
 - **Hoja**: el visor es una tabla contable con encabezado fijo, códigos en monoespaciada y porcentaje representado con una barra fina ámbar más el valor exacto.
 - El resto de la interfaz es silencioso: sin sombras fuertes, sin gradientes decorativos, sin emojis.
@@ -18,63 +18,70 @@ Concepto: **libro contable clínico**. La estructura financiera de un grupo de s
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--background` | `#F3F6F5` | Fondo general (niebla clínica, no crema). |
-| `--foreground` | `#0D2430` | Texto principal (tinta). |
+| `--background` | `#F6F9FF` | Fondo general, papel frío archivístico. |
+| `--foreground` | `#181C20` | Texto principal. |
 | `--card` | `#FFFFFF` | Superficie de tarjetas y tabla. |
-| `--card-foreground` | `#0D2430` | Texto sobre tarjeta. |
-| `--primary` | `#0B5563` | Acciones principales, enlaces, banda de identidad (petróleo). |
-| `--primary-foreground` | `#F7FBFB` | Texto sobre primario. |
-| `--primary-hover` | `#08424E` | Hover de primario. |
-| `--accent` | `#C97A12` | Acento ámbar: versión vigente, barras de porcentaje, foco de atención. |
-| `--accent-foreground` | `#1B1203` | Texto sobre ámbar. |
-| `--secondary` | `#E3ECEB` | Fondos secundarios, chips. |
-| `--secondary-foreground` | `#17323D` | Texto sobre secundario. |
-| `--muted` | `#E9F0EF` | Fondos apagados. |
-| `--muted-foreground` | `#4E6670` | Texto secundario. |
-| `--border` | `#CFDDDC` | Bordes y divisores. |
-| `--input` | `#B9CBCA` | Borde de campos. |
-| `--ring` | `#0B5563` | Anillo de foco. |
-| `--destructive` | `#B42318` | Errores y acciones destructivas. |
-| `--success` | `#1C7C54` | Confirmación. |
-| `--warning` | `#9A6700` | Advertencias. |
+| `--card-foreground` | `#181C20` | Texto sobre tarjeta. |
+| `--primary` | `#00628F` | Acciones principales, encabezados y bordes activos. |
+| `--primary-foreground` | `#FFFFFF` | Texto sobre primario. |
+| `--primary-hover` | `#004F73` | Hover de primario. |
+| `--accent` | `#2896D3` | Barras de porcentaje y marcadores de índice. |
+| `--accent-foreground` | `#272727` | Texto sobre acento. |
+| `--accent-container` | `#E6F2FF` | Fondo de chips y selección cerúlea. |
+| `--on-accent-container` | `#00344E` | Texto sobre contenedor cerúleo. |
+| `--secondary` | `#E2F5C4` | Contenedor verde hoja para selección y estados. |
+| `--secondary-foreground` | `#1F3700` | Texto sobre verde hoja. |
+| `--muted` | `#F1F4F9` | Fondos apagados y filas de sección. |
+| `--muted-foreground` | `#3F4850` | Texto secundario. |
+| `--border` | `#BFC7D1` | Bordes y divisores. |
+| `--input` | `#6F7881` | Borde de campos. |
+| `--ring` | `#00628F` | Anillo de foco. |
+| `--destructive` | `#BA1A1A` | Errores y acciones destructivas. |
+| `--error-container` | `#FFDAD6` | Fondo de alertas de error. |
+| `--on-error-container` | `#93000A` | Texto sobre error. |
+| `--success` | `#416900` | Estado `Actual` y confirmaciones. |
+| `--success-foreground` | `#FFFFFF` | Texto sobre verde editorial. |
+| `--warning` | `#805200` | Advertencias y reemplazos. |
+| `--warning-container` | `#FFECD1` | Fondo de advertencias. |
+| `--on-warning-container` | `#462B00` | Texto sobre advertencia. |
 
-Contraste mínimo AA (4.5:1) en texto. `--accent` sobre blanco se usa para texto grande o elementos gráficos; para texto pequeño usar `#8A5306`.
+Contraste mínimo AA (4.5:1) en texto. Los códigos, versiones, IDs, porcentajes y fechas usan `IBM Plex Mono` con `tabular-nums`.
 
 ### 2.2 Tipografía
 
 | Rol | Familia | Uso |
 |---|---|---|
-| Display / títulos | `Red Hat Display` (600, 700) | Título de vista, nombre de empresa, encabezados de hoja. |
-| Cuerpo / interfaz | `Commissioner` (400, 500, 600) | Texto, botones, etiquetas, filtros. |
-| Monoespaciada | `Reddit Mono` (400, 500) | Códigos, versiones, IDs de carga, porcentajes, fechas de historial. |
+| Display / títulos | `Newsreader` (400, 500, 600) | Título de vista, nombre de empresa, encabezados de hoja. |
+| Cuerpo / interfaz | `IBM Plex Sans` (400, 500, 600) | Texto, botones, etiquetas, filtros. |
+| Monoespaciada | `IBM Plex Mono` (400, 500) | Códigos, versiones, IDs de carga, porcentajes y fechas. |
+| Iconos | `Material Symbols Outlined Variable` | Iconografía única mediante el componente `Icono`. |
 
 Escala:
 
 | Token | Tamaño / interlineado | Uso |
 |---|---|---|
 | `text-xs` | 12 / 16 | Etiquetas de apoyo, metadatos. |
-| `text-sm` | 14 / 20 | Cuerpo de tabla, filtros. |
-| `text-base` | 16 / 24 | Cuerpo principal. |
-| `text-lg` | 18 / 28 | Subtítulos. |
-| `text-2xl` | 24 / 32 | Encabezados de sección. |
-| `text-4xl` | 36 / 40 | Título de inicio. |
-| `text-5xl` | 48 / 52 | Título de inicio en escritorio. |
+| `text-sm` | 13 / 18 | Cuerpo de tabla, filtros. |
+| `text-base` | 14 / 20 | Cuerpo principal. |
+| `text-lg` | 18 / 24 | Subtítulos. |
+| `text-2xl` | 22 / 28 | Encabezados de sección. |
+| `text-4xl` | 36 / 42 | Título de inicio en escritorio. |
 
 Reglas: sin mayúsculas decorativas en etiquetas. Sin numeración decorativa de secciones. Sin acentuar una sola palabra del titular con otro color.
 
 ### 2.3 Espaciado, radios y bordes
 
-- Escala de espaciado: 4, 8, 12, 16, 24, 32, 48, 64 px.
-- Contenedor máximo: 1280 px con padding lateral de 20 px móvil y 40 px escritorio.
-- Radios: `--radius-sm: 4px` (campos, badges), `--radius-md: 8px` (botones, tarjetas de hoja), `--radius-lg: 14px` (contenedor principal de empresa).
-- Bordes: 1 px `--border`. Sin sombras decorativas; solo `shadow-sm` en diálogos y menús desplegables.
+- Escala de espaciado: 4, 8, 12, 16, 24, 32 px.
+- Contenedor máximo: 1360 px con padding lateral de 16 px móvil y 32 px escritorio.
+- Radios: `--radius-sm: 4px`, `--radius-md: 6px` (botones, tarjetas y campos), `--radius-lg: 12px` (paneles); `rounded-full` solo para botones pill de empresa y badges/chips.
+- Bordes: 1 px `--border`. Sin sombras en tarjetas ni paneles; los overlays usan scrim oscuro al 35 % y borde nítido.
 
 ### 2.4 Movimiento
 
-- Una sola entrada orquestada en inicio: logo de aplicación, título y botones de empresas aparecen con desplazamiento vertical leve de 8 px y opacidad, 320 ms.
-- Transiciones de hover y foco: 120 ms.
-- Cambio de hoja o versión: indicador de carga en tabla, sin animaciones de página.
-- Diálogo de carga: transición de 160 ms.
+- Una sola entrada orquestada en inicio: logo de aplicación, título y botones de empresas aparecen con desplazamiento vertical leve de 8 px y opacidad, 200 ms.
+- Transiciones de hover y foco: 120 ms con `--ease-out`.
+- Apertura de superficies: 200 ms con `cubic-bezier(0.2, 0, 0, 1)`.
+- Salida de superficies: 150 ms con `cubic-bezier(0.3, 0, 1, 1)`.
 - Todo respeta `prefers-reduced-motion: reduce`.
 
 ## 3. Arquitectura de información
@@ -84,7 +91,7 @@ Inicio (/)
  ├─ Logo de aplicación (placeholder G1) y título "Estructura Financiera Grupo1A"
  └─ Empresas como botones flotantes
      └─ Viva1A (/empresa/viva1a)
-         ├─ Resumen de versión vigente
+         ├─ Resumen de versión actual
          ├─ Tarjetas de hojas (selector de catálogo)
          └─ Hoja seleccionada (?hoja=regionales&version=V872026)
              ├─ Selector de versión
@@ -117,14 +124,19 @@ Rutas web:
 |        Consulta las hojas de estructura financiera por empresa...   |
 +----------------------------------------------------------------------+
 |  Empresas                                                            |
-|  [ (icon) Viva1A ]  [ (icon) Empresa 2 ]  [ (icon) Empresa 3 ] ...   |
+|  [ logo Viva1A IPS ] [ Empresa 2 ] [ Empresa 3 ] [ Empresa 4 ] [ 5 ] |
 |                                                                      |
-|  Al seleccionar Viva1A:                                              |
-|  +----------------------------------------------------------------+  |
-|  | Viva1A · Vigente                                               |  |
-|  | Versión vigente V872026 · 19 versiones · 4 hojas · 669 reg.    |  |
-|  | [Explorar estructura]                                          |  |
-|  +----------------------------------------------------------------+  |
+|  Al seleccionar Viva1A, popover anclado al botón:                    |
+|  +------------------------------------------+                        |
+|  | Versión actual                   [Cerrar] |                        |
+|  | V872026                                  |                        |
+|  | ---------------------------------------- |                        |
+|  |    4             669            19       |                        |
+|  |  Hojas        Registros      Versiones   |                        |
+|  | ---------------------------------------- |                        |
+|  | Última carga: 22 dic 2026                |                        |
+|  |                          [Explorar estructura] |                   |
+|  +------------------------------------------+                        |
 +----------------------------------------------------------------------+
 ```
 
@@ -134,7 +146,7 @@ Rutas web:
 +----------------------------------------------------------------------+
 | Inicio / Viva1A                                     [Cargar Excel]   |
 +----------------------------------------------------------------------+
-| Versión vigente V872026 · 4 hojas · 669 registros                    |
+| Versión actual V872026 · 4 hojas · 669 registros                    |
 | Última carga C-000019 · 22 dic 2026 10:20 · Sistema (carga inicial)   |
 +----------------------------------------------------------------------+
 | Hojas de la estructura                                               |
@@ -191,7 +203,7 @@ La columna `Sección` se muestra como agrupador visual al cambiar de sección o 
 | Historial de cargas - Viva1A                          [Filtro estado] |
 +----------------------------------------------------------------------+
 | ID carga | Versión | Fecha (Bogotá) | Empresa | Usuario | Estado      |
-| C-000020 | V872026 | 22/12/2026 15:00| Viva1A | Ana P.  | Vigente     |
+| C-000020 | V872026 | 22/12/2026 15:00| Viva1A | Ana P.  | Actual      |
 | C-000019 | V872026 | 22/12/2026 10:20| Viva1A | Sistema | Reemplazada |
 +----------------------------------------------------------------------+
 ```
@@ -212,32 +224,34 @@ Paso 1 Autorización        Paso 2 Código             Paso 3 Archivo           
 
 ### 5.1 Inicio
 
-- Título exacto `Estructura Financiera Grupo1A` con logo placeholder de la aplicación (`G1`) pendiente de logo oficial. No se muestran los 5 logos de empresas en inicio.
-- Empresas como botones flotantes con icono: Viva1A activa y desplegable; las otras cuatro deshabilitadas con etiqueta `Próximamente`.
-- Al seleccionar Viva1A se despliega su ficha con versión vigente, total de versiones, hojas, última carga y botón `Explorar estructura`.
+- Título exacto `Estructura Financiera Grupo1A` con marca `MarcaGrupo1a` usando el emblema PNG oficial sin wordmark en `public/logos/EF-Grupo1A.png`. Viva1A muestra su logo oficial `LogoViva1aIPS.png` centrado sobre fondo blanco y ajustado al botón; las otras cuatro usan icono institucional.
+- Las cinco empresas ocupan una grilla responsive: una columna móvil, tres en tableta y cinco en escritorio.
+- Viva1A activa muestra su logo oficial centrado sobre fondo blanco, ajustado al botón (`44 px` móvil, `48 px` escritorio), sin texto de estado ni acción. Al abrir el `Popover` el botón pasa a estado seleccionado con escala `1.02`, borde primario y halo `--accent-container` mediante transición de `200 ms` `ease-out`; al cerrar vuelve a su estado base. El popover se ancla al botón, con origen de transformación en el botón, entrada de 200 ms y salida de 150 ms. El resumen se despliega dentro del popover, no inline, con botón `Cerrar resumen`.
 - Estado sin datos: Viva1A muestra `Aún no hay cargas` y botón `Cargar Excel`.
-- Los botones de empresa usan `aria-expanded` y `aria-controls`; las empresas próximas están deshabilitadas y sin acción.
+- El popover de Viva1A no repite logo ni título: muestra `Versión actual` con la versión en mono, tres métricas compactas (`Hojas`, `Registros`, `Versiones`), `Última carga` y acción `Explorar estructura`, con botón `Cerrar resumen`. El nombre accesible del popover es `Resumen de Viva1A`.
+- Los botones de empresa usan `aria-expanded` y `aria-controls`; el popover cierra con clic fuera, Escape o `Cerrar resumen`, y devuelve el foco al botón. Las empresas próximas están deshabilitadas y sin acción.
 
 ### 5.2 Empresa
 
-- Encabezado con migas de pan, nombre y botón `Cargar Excel` (icono de candado).
-- Resumen de versión vigente: versión, fecha de última carga, total de registros y número de hojas.
-- Selector de hojas: tarjetas del catálogo con etiqueta, cantidad de registros de la versión más reciente y última versión donde existe. Seleccionar una actualiza el query `hoja` y muestra o actualiza el visor en la misma vista.
-- Hoja sin datos en la versión vigente: tarjeta con estado `Sin datos en Vxxxx` y enlace para abrir en la última versión que la contiene.
+- Encabezado responsive: en móvil las migas de pan ocupan la primera fila y las acciones la segunda. Incluye nombre, botón `Historial` y botón `Cargar Excel` deshabilitado con etiqueta `Próximamente`. Para Viva1A el `h1` usa su logo oficial sin fondo (`LogoViva1aIPS.png`, altura `36 px` móvil y `44 px` escritorio) con nombre accesible `Viva1A`; las demás empresas muestran su nombre como texto.
+- Resumen de versión actual: versión, fecha de última carga, total de registros y número de hojas en la versión actual.
+- Selector de hojas: tarjetas del catálogo con etiqueta, cantidad de registros de la versión más reciente, última versión y acción visible `Ver hoja` o `Ver tabla`. La tarjeta activa muestra `Hoja abierta`. Seleccionar una actualiza el query `hoja` y muestra o actualiza el visor en la misma vista.
+- Hoja sin datos en la versión actual: tarjeta con estado `Sin datos en Vxxxx` y enlace para abrir en la última versión que la contiene.
 - Historial reciente: últimas 5 cargas con botón `Ver todo` que abre el panel de historial en la misma vista.
-- Botón `Cargar Excel` visible siempre. Si la empresa está inactiva, todo el flujo de carga queda deshabilitado.
+- Botón `Cargar Excel` visible y deshabilitado hasta la Fase 5. No simula una acción que aún no existe.
 
 ### 5.3 Visor de hoja
 
 - Se muestra dentro de `/empresa/:slugEmpresa` cuando existe el query `hoja`.
-- Título de hoja como encabezado principal.
-- Selector de versión: muestra versiones vigentes que contienen la hoja, con la más reciente preseleccionada. Etiqueta `Versión`.
+- Título de hoja como encabezado principal y botón `Volver a hojas` que limpia el query `hoja` sin perder la versión seleccionada.
+- Selector de versión: muestra versiones disponibles que contienen la hoja, con la más reciente preseleccionada. Etiqueta `Versión`.
 - Al cambiar de hoja: se actualiza el query `hoja` y se conserva la versión si esta contiene la nueva hoja.
-- Al cambiar versión: se conservan hoja y filtros compatibles; los filtros sin valores en la nueva versión se limpian con aviso.
-- Búsqueda con debounce de 250 ms.
+- Al cambiar versión: se conservan hoja y filtros compatibles; los filtros sin valores en la nueva versión se limpian y se muestra el aviso `Se limpiaron filtros que no existen en Vxxxx`.
+- Mientras se actualizan resultados se muestra `Actualizando…` y la tabla reduce su opacidad; `aria-busy` y `aria-live` siguen activos.
+- Búsqueda con debounce de 250 ms y botón `Limpiar búsqueda` dentro del campo.
 - Filtros por campo según hoja y valores disponibles (`facetas`). Los filtros de sucursal, proyecto, área y centro son listas con búsqueda interna y código + nombre.
 - Chips de filtros activos con botón de quitar. Botón `Limpiar filtros`.
-- Tabla: encabezado fijo al hacer scroll, filas de 44 px, códigos en `Reddit Mono`, porcentaje con barra fina ámbar y valor exacto (`45 %`).
+- Tabla: encabezado fijo al hacer scroll, filas de 44 px, códigos en `IBM Plex Mono`, porcentaje con barra fina cerúlea y valor exacto (`45 %`).
 - Clic o Enter en fila abre panel lateral de detalle con todos los campos, `seccion`, `fila_excel`, carga y hoja.
 - Paginación inferior con página actual, total de páginas y selector de tamaño (25, 50, 100).
 - Estados:
@@ -251,8 +265,8 @@ Paso 1 Autorización        Paso 2 Código             Paso 3 Archivo           
 
 - Se muestra en panel lateral (`Sheet`) en escritorio o `Drawer` en móvil, dentro de `/empresa/:slugEmpresa`. No tiene ruta propia.
 - Tabla con columnas: ID carga, versión, fecha (Bogotá), empresa, usuario, estado, registros.
-- Filtro por estado: `Todas`, `Vigentes`, `Reemplazadas`.
-- Estado de carga como `Badge`: `Vigente` en primario, `Reemplazada` en secundario.
+- Filtro por estado: `Todas`, `Actuales`, `Reemplazadas`.
+- Estado de carga como `Badge`: `Actual` en primario, `Reemplazada` en secundario.
 - La carga reemplazada muestra debajo del ID `Reemplazada por C-000020`. La carga nueva muestra `Reemplaza a C-000019`.
 - Usuario visible: nombre. Cédula y correo enmascarados en tooltip o detalle.
 - En móvil: tarjetas por carga.
@@ -308,7 +322,7 @@ Cierre:
 | Carga | `Skeleton` con forma de tabla. |
 | Notificaciones | `sonner` (`toast`). |
 | Migas de pan | `Breadcrumb`. |
-| Historial de versión vigente | `Badge`. |
+| Historial de versión actual | `Badge`. |
 | Pestañas | No se usan para hojas. Las hojas son tarjetas de catálogo. |
 
 Reglas:
@@ -317,7 +331,7 @@ Reglas:
 - Layout con `flex` y `gap-*`. No `space-x-*` ni `space-y-*`.
 - `size-*` para dimensiones iguales.
 - Diálogos y sheets siempre con título; si es visualmente oculto, `sr-only`.
-- Iconos de Lucide importados como componentes, sin tamaños manuales dentro de botones.
+- Iconos de Material Symbols Outlined mediante el componente `Icono`, sin tamaños manuales dentro de botones.
 - Formularios con `FieldGroup` y `Field`.
 - Validación con `data-invalid` en `Field` y `aria-invalid` en el control.
 
@@ -350,7 +364,7 @@ Reglas:
 | Rango | Comportamiento |
 |---|---|
 | `< 640px` | Una columna. Botones de empresa apilados. Tarjetas de hojas apiladas. Filtros en Drawer. Tabla con scroll horizontal y primera columna fija. |
-| `640px - 1023px` | Dos columnas para hojas y empresas. Filtros en dos filas. |
+| `640px - 1023px` | Tres columnas para empresas y dos para hojas. Filtros en dos filas. |
 | `>= 1024px` | Layout de escritorio. Cuatro tarjetas de hojas en grilla de 2 x 2 o 4 columnas según ancho. Panel de detalle lateral. |
 
 Sin scroll horizontal de página en ningún ancho. Los contenedores de tabla manejan su propio scroll.
@@ -358,7 +372,7 @@ Sin scroll horizontal de página en ningún ancho. Los contenedores de tabla man
 ## 10. Checklist visual previo a entrega
 
 - [x] Título exacto `Estructura Financiera Grupo1A` visible en inicio.
-- [x] Logo placeholder de aplicación visible; sin logos de empresa en inicio.
+- [x] Logo placeholder de aplicación visible; Viva1A muestra su logo oficial en el botón.
 - [x] Viva1A activa y 4 empresas con `Próximamente`.
 - [x] Catálogo de hojas viene de la API, no de una lista fija en el frontend.
 - [x] Cada hoja abre en la versión más reciente.
