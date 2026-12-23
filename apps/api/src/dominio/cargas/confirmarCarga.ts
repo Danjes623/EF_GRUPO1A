@@ -49,6 +49,14 @@ const SLUG_POR_TIPO: Record<TipoHoja, string> = {
   OTRA: ""
 };
 
+const ORDEN_POR_TIPO: Record<TipoHoja, number> = {
+  REGIONALES: 1,
+  PROCESO_ESPECIALES: 2,
+  PROYECTOS_MARCHA: 3,
+  CUENTAS_MEDICAS: 4,
+  OTRA: 0
+};
+
 function esTipoCanonico(tipo: TipoHoja | null): boolean {
   return tipo !== null && tipo !== "OTRA";
 }
@@ -103,13 +111,15 @@ function upsertTipoHoja(
     .prepare("SELECT COALESCE(MAX(orden), 0) + 1 AS siguiente FROM tipos_hoja WHERE empresa_id = ?")
     .get(empresaId) as unknown as { siguiente: number };
   const activo = esTipoCanonico(tipo) ? 1 : 0;
+  const orden =
+    tipo && esTipoCanonico(tipo) ? ORDEN_POR_TIPO[tipo] : Number(ordenFila.siguiente);
 
   const resultado = db
     .prepare(
       `INSERT INTO tipos_hoja (empresa_id, nombre_hoja, etiqueta, slug, orden, activo, creado_en)
        VALUES (?, ?, ?, ?, ?, ?, ?)`
     )
-    .run(empresaId, hoja.nombreHoja, etiqueta, slug, Number(ordenFila.siguiente), activo, fechaCarga);
+    .run(empresaId, hoja.nombreHoja, etiqueta, slug, orden, activo, fechaCarga);
 
   return Number(resultado.lastInsertRowid);
 }
@@ -193,7 +203,6 @@ export function confirmarCarga(
   const rutaArchivoDestino = join(archivosDir, archivoRuta);
 
   let archivoCreado = false;
-  let idCarga = "";
 
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -215,7 +224,7 @@ export function confirmarCarga(
       );
     }
 
-    idCarga = calcularSiguienteIdCarga(db);
+    const idCarga = calcularSiguienteIdCarga(db);
     const reemplazo = Boolean(anterior && opciones.reemplazar);
 
     if (reemplazo && anterior) {

@@ -140,24 +140,24 @@
 
 **Meta:** API pública para inicio, empresa, hojas, versiones, registros e historial.
 
-- [ ] **T3.1 Endpoints de empresas**
+- [x] **T3.1 Endpoints de empresas**
   - `GET /api/empresas` con resumen de empresa activa.
   - `GET /api/empresas/:slug/resumen`.
   - `GET /api/empresas/:slug/hojas` con conteo por hoja de la versión más reciente y `columnasFiltro`.
   - `GET /api/empresas/:slug/hojas/:hoja/versiones`.
   - Manejo de `EMPRESA_PROXIMAMENTE` y `HOJA_NO_ENCONTRADA`.
-- [ ] **T3.2 Endpoint de registros**
+- [x] **T3.2 Endpoint de registros**
   - `GET /api/empresas/:slug/hojas/:hoja/registros`.
   - Versión por defecto: última vigente que contenga la hoja.
   - Filtros por sucursal, proyecto, área, centro, regional, zonal, asegurador, sección, rango de porcentaje y texto `q`.
   - Facetas por campo sobre la versión y hoja.
   - Paginación y orden configurable.
   - `GET /api/empresas/:slug/registros/:id` con detalle.
-- [ ] **T3.3 Endpoint de historial**
+- [x] **T3.3 Endpoint de historial**
   - `GET /api/empresas/:slug/historial` paginado.
   - Incluye cargas vigentes y reemplazadas.
   - Enmascara cédula y correo.
-- [ ] **T3.4 Pruebas de API**
+- [x] **T3.4 Pruebas de API**
   - Integración con base temporal cargada con los 19 archivos.
   - Filtros combinados devuelven conteos esperados.
   - Búsqueda sin tildes y mayúsculas.

@@ -253,13 +253,13 @@ Reglas:
 - `facetas` se calcula sobre la versión y hoja, sin aplicar el filtro de la propia faceta, para permitir selección múltiple.
 - `total` es el total de registros que cumplen todos los filtros.
 - Si la versión no existe o no está vigente: `404 VERSION_NO_ENCONTRADA`.
-- Si la versión no contiene la hoja: 200 con `items` vacíos, `paginacion.total = 0` y `facetas` vacías.
+- Si la versión no contiene la hoja: 200 con `registros` vacíos, `paginacion.total = 0` y `facetas` vacías.
 - Orden por defecto: `fila_excel ASC`.
 - Los filtros de código usan igualdad exacta. `q` usa `texto_busqueda LIKE '%' || ? || '%'`.
 
 ### 3.7 `GET /api/empresas/:slug/registros/:id`
 
-Devuelve el registro completo con `idCarga`, `version` y datos de hoja. Solo registros de cargas vigentes. Error `404 REGISTRO_NO_ENCONTRADO`.
+Devuelve el registro completo con los mismos campos del listado, más `idCarga`, `version`, `versionNum`, `fechaCarga`, `textoBusqueda` y `hoja: { slug, etiqueta, nombreHoja }`. Solo registros de cargas vigentes. Error `404 REGISTRO_NO_ENCONTRADO`.
 
 ### 3.8 `GET /api/empresas/:slug/historial`
 

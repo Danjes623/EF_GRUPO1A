@@ -7,6 +7,7 @@ import Fastify, { type FastifyInstance } from "fastify";
 import type { DatabaseSync } from "node:sqlite";
 import { env } from "./config/env.js";
 import { registrarRutaSalud } from "./routes/health.js";
+import { registrarRutasLectura } from "./routes/lectura.js";
 
 export async function construirApp(db: DatabaseSync): Promise<FastifyInstance> {
   const app = Fastify({
@@ -22,6 +23,7 @@ export async function construirApp(db: DatabaseSync): Promise<FastifyInstance> {
   });
 
   registrarRutaSalud(app, db);
+  registrarRutasLectura(app, db);
 
   return app;
 }
